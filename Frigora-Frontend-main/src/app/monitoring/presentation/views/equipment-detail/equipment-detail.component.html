@@ -1,0 +1,109 @@
+<section class="page-container">
+  <a routerLink="/equipments" class="back-link">
+    {{ 'equipment.back_to_list' | translate }}
+  </a>
+
+  <div *ngIf="equipment; else noEquipment" class="detail-card">
+    <div class="detail-header">
+      <div>
+        <h1>{{ equipment.name }}</h1>
+        <p>{{ equipment.equipmentId }}</p>
+      </div>
+
+      <span
+        class="status-badge"
+        [class.online]="equipment.online"
+        [class.offline]="!equipment.online"
+      >
+        {{ equipment.online ? ('common.online' | translate) : ('common.offline' | translate) }}
+      </span>
+    </div>
+
+    <div class="section">
+      <h2>{{ 'equipment.general_info' | translate }}</h2>
+
+      <div class="detail-grid">
+        <div>
+          <strong>{{ 'equipment.model' | translate }}</strong>
+          <p>{{ equipment.model }}</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.type' | translate }}</strong>
+          <p>{{ equipment.type }}</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.serial' | translate }}</strong>
+          <p>{{ equipment.serial }}</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.manufacturer' | translate }}</strong>
+          <p>{{ equipment.manufacturer }}</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.status' | translate }}</strong>
+          <p>{{ equipment.status }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>{{ 'equipment.monitoring' | translate }}</h2>
+
+      <div class="detail-grid">
+        <div>
+          <strong>{{ 'equipment.current_temperature' | translate }}</strong>
+          <p>{{ equipment.currentTemperature }} °C</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.set_point' | translate }}</strong>
+          <p>{{ equipment.setPoint }} °C</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.last_connection' | translate }}</strong>
+          <p>{{ equipment.lastSeen | date: 'short' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>{{ 'equipment.dates' | translate }}</h2>
+
+      <div class="detail-grid">
+        <div>
+          <strong>{{ 'equipment.installed' | translate }}</strong>
+          <p>{{ equipment.installed | date: 'short' }}</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.created' | translate }}</strong>
+          <p>{{ equipment.created | date: 'short' }}</p>
+        </div>
+
+        <div>
+          <strong>{{ 'equipment.updated' | translate }}</strong>
+          <p>{{ equipment.updated | date: 'short' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a routerLink="/equipments" class="secondary-button">
+        {{ 'common.back' | translate }}
+      </a>
+
+      <a routerLink="/alerts" class="primary-button">
+        {{ 'equipment.view_alerts' | translate }}
+      </a>
+    </div>
+  </div>
+
+  <ng-template #noEquipment>
+    <p>{{ 'equipment.not_found' | translate }}</p>
+  </ng-template>
+</section>

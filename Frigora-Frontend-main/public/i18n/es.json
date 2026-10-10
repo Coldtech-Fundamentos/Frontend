@@ -1,0 +1,516 @@
+{
+  "common": {
+    "appName": "Frigora",
+    "actions": "Acciones",
+    "cancel": "Cancelar",
+    "view-details": "Ver detalles",
+    "save": "Guardar",
+    "update": "Actualizar",
+    "back": "Atrás",
+    "close": "Cerrar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "title": "Estado",
+    "view": "Ver",
+    "all": "Todo",
+    "yes": "Sí",
+    "no": "No",
+    "required-field": "Campo requerido",
+    "viewDetails": "Ver detalles",
+    "online": "Online",
+    "offline": "Offline"
+  },
+
+  "nav": {
+    "dashboard": "Panel",
+    "sites": "Sitios",
+    "equipments": "Equipos",
+    "services": "Servicios",
+    "alerts": "Alertas",
+    "reports": "Reportes",
+    "monitoring": "Monitoreo",
+    "reporting": "Reportes",
+    "provider_dashboard": "Panel de Proveedor",
+    "provider_services": "Servicios de Proveedor",
+    "technician_management": "Gestión de Técnicos",
+    "services_hub": "Centro de Servicios",
+    "service-list": "Lista de Servicios",
+    "completed-services": "Servicios Completados",
+    "rejected-canceled": "Servicios Rechazados y Cancelados",
+    "in-progress": "Servicios En Progreso"
+  },
+
+  "serviceRequest": {
+    "title": "Solicitud de servicio",
+    "notFound": "Solicitud de servicio no encontrada",
+    "detailsTitle": "Detalles de la solicitud",
+    "status": "Estado",
+    "priority": "Prioridad",
+    "site": "Sitio",
+    "equipment": "Equipo",
+    "description": "Descripción",
+    "equipmentDetails": "Detalles del equipo"
+  },
+  "interventions": {
+    "title": "Registro de intervenciones",
+    "empty": "No hay intervenciones registradas aún",
+    "technician": "Técnico",
+    "registerTitle": "Registrar intervención",
+    "summary": "Resumen del trabajo",
+    "startTime": "Hora de inicio",
+    "endTime": "Hora de fin",
+    "register": "Registrar intervención"
+  },
+  "intervention": {
+    "title": "Intervención",
+    "details": "Detalles",
+    "status": "Estado",
+    "technician": "Técnico",
+    "start": "Inicio",
+    "end": "Fin",
+    "summaryTitle": "Resumen de trabajo",
+    "evidence": "Evidencia",
+    "noPhotos": "No hay fotos disponibles",
+    "notFound": "Intervención no encontrada",
+    "notAssigned": "No asignado"
+  },
+  "equipment": {
+    "title": "Detalles del equipo",
+    "name": "Nombre",
+    "model": "Modelo",
+    "serial": "Serie",
+    "type": "Tipo",
+    "status": "Estado",
+    "installed": "Fecha de instalación",
+    "back_to_list": "Volver a equipos",
+    "general_info": "Información general",
+    "manufacturer": "Fabricante",
+    "monitoring": "Monitoreo",
+    "current_temperature": "Temperatura actual",
+    "set_point": "Set Point",
+    "last_connection": "Última conexión",
+    "dates": "Fechas",
+    "created": "Creado",
+    "updated": "Actualizado",
+    "view_alerts": "Ver alertas",
+    "not_found": "No se encontró información del equipo."
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "remember-me": "Recordarme",
+      "firstName": "Nombre",
+      "username": "Usuario",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "cta": "Iniciar sesión",
+      "submit": "Iniciar sesión",
+      "error": "Usuario o contraseña inválidos",
+      "noAccount": "¿Aún no estás registrado?",
+      "createAccount": "Crear una cuenta"
+    },
+    "register": {
+      "alreadyHaveAccountText": "¿Ya tienes una cuenta?",
+      "title": "Crear cuenta",
+      "alreadyHaveAccount": "Iniciar sesión",
+      "selectRole": "Selecciona tu rol",
+      "cta": "Registrarse",
+      "signIn": "Iniciar sesión",
+      "roles": {
+        "owner": "Propietario",
+        "ownerDesc": "Administra tus sitios y equipos",
+        "provider": "Proveedor de servicios",
+        "providerDesc": "Ofrece servicios a propietarios"
+      }
+    },
+    "errors": {
+      "invalidCredentials": "Correo o contraseña incorrectos.",
+      "occurred": "Ocurrió un error"
+    }
+  },
+
+  "dashboard": {
+    "title": "Panel",
+    "recentAlerts": "Alertas recientes",
+    "chartTitle": "Tendencia de temperatura",
+    "kpis": {
+      "equipments": "Equipos",
+      "alerts": "Alertas activas",
+      "orders": "Órdenes de trabajo",
+      "avgTemp": "Temp. promedio"
+    },
+    "trends": {
+      "temperature": "Tendencia de temperatura"
+    },
+    "alerts": {
+      "date": "Fecha",
+      "equipment": "Equipo",
+      "site": "Sitio",
+      "severity": "Severidad",
+      "status": "Estado",
+      "noAlerts": "No hay alertas recientes.",
+      "noData": "No hay datos para mostrar.",
+      "columns": {
+        "date": "Fecha",
+        "equipment": "Equipo",
+        "site": "Sitio",
+        "severity": "Severidad",
+        "status": "Estado",
+        "action": "Acción"
+      },
+      "severities": {
+        "critical": "Crítico",
+        "Warning": "Advertencia",
+        "info": "Información",
+        "High": "Alto"
+      },
+      "statuses": {
+        "open": "Abierto",
+        "acknowledged": "Reconocido",
+        "resolved": "Resuelto",
+        "closed": "Cerrado",
+        "active": "Activo"
+      },
+      "actions": {
+        "acknowledge": "Reconocer"
+      }
+    }
+  },
+
+  "monitoring": {
+    "equipment": {
+      "title": "Equipos monitoreados",
+      "subtitle": "Ver el estado actual de los equipos de refrigeración.",
+      "add": "Agregar equipo",
+      "alerts": "Ver alertas",
+      "detail": "Ver detalle",
+      "delete": "Eliminar",
+      "model": "Modelo",
+      "type": "Tipo",
+      "serial": "Serie",
+      "status": "Estado",
+      "currentTemperature": "Temperatura actual",
+      "setPoint": "Punto de ajuste",
+      "online": "En línea",
+      "offline": "Fuera de línea"
+    },
+
+    "form": {
+      "title": "Agregar equipo",
+      "subtitle": "Registrar un nuevo equipo de refrigeración para monitoreo.",
+      "back": "Volver a equipos",
+      "equipmentId": "ID del equipo",
+      "name": "Nombre",
+      "model": "Modelo",
+      "type": "Tipo",
+      "serial": "Serie",
+      "status": "Estado",
+      "manufacturer": "Fabricante",
+      "installed": "Fecha de instalación",
+      "setPoint": "Punto de ajuste",
+      "currentTemperature": "Temperatura actual",
+      "connectionStatus": "Estado de conexión",
+      "save": "Guardar equipo",
+      "cancel": "Cancelar"
+    },
+
+    "alerts": {
+      "title": "Alertas",
+      "subtitle": "Lista de alertas generadas por los equipos monitoreados.",
+      "viewEquipments": "Ver equipos",
+      "equipment": "Equipo",
+      "site": "Sitio",
+      "status": "Estado",
+      "created": "Creado",
+      "acknowledge": "Reconocer",
+      "delete": "Eliminar",
+      "loading": "Cargando alertas"
+    },
+
+    "reports": "Reportes",
+    "provider_dashboard": "Panel",
+    "provider_services": "Servicios",
+    "technician_management": "Técnicos"
+  },
+
+  "sites": {
+    "details": {
+      "contactInfo": "Info de contacto"
+    },
+    "list": {
+      "title": "Sitios",
+      "name": "Nombre del sitio",
+      "address": "Dirección",
+      "empty": "No se encontraron sitios."
+    },
+
+    "new": {
+      "title": "Nuevo sitio",
+      "name": "Nombre",
+      "address": "Dirección",
+      "contact-name": "Nombre de contacto",
+      "phone": "Teléfono",
+      "register": "Registrar",
+      "alert-required-fields": "Por favor completa todos los campos obligatorios.",
+      "alert-site-created": "Sitio creado correctamente.",
+      "alert-create-error": "Error al crear el sitio."
+    },
+
+    "detail": {
+      "title": "Detalles del sitio",
+      "contactName": "Nombre de contacto",
+      "contactPhone": "Teléfono de contacto",
+      "createdAt": "Creado el",
+      "updatedAt": "Actualizado el"
+    }
+  },
+
+  "reports": {
+    "title": "Reportes",
+    "myReports": "Mis reportes",
+    "newReport": "Nuevo reporte",
+    "createReport": "Crear reporte",
+    "editReport": "Editar reporte",
+    "reportDetail": "Detalle del reporte",
+    "saveReport": "Guardar reporte",
+    "updateReport": "Actualizar reporte",
+    "saveChanges": "Guardar cambios",
+    "createSuccess": "Reporte creado correctamente",
+    "updateSuccess": "Reporte actualizado correctamente",
+    "deleteSuccess": "Reporte eliminado correctamente",
+    "deleteConfirm": "¿Estás seguro de que deseas eliminar este reporte?",
+    "loadError": "No se pudieron cargar los reportes",
+    "createError": "No se pudo crear el reporte",
+    "updateError": "No se pudo actualizar el reporte",
+    "deleteError": "No se pudo eliminar el reporte",
+    "empty": "No hay reportes registrados",
+
+    "table": {
+      "id": "ID",
+      "title": "Título",
+      "type": "Tipo",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+
+    "filters": {
+      "status": "Estado",
+      "type": "Tipo",
+      "allStatuses": "Todos los estados",
+      "allTypes": "Todos los tipos"
+    },
+
+    "fields": {
+      "title": "Título",
+      "type": "Tipo",
+      "summary": "Resumen",
+      "content": "Contenido",
+      "url": "URL",
+      "status": "Estado",
+      "generatedAt": "Generado el"
+    },
+
+    "placeholders": {
+      "title": "Ingresa el título del reporte",
+      "summary": "Ingresa un resumen del reporte",
+      "content": "Ingresa el contenido del reporte",
+      "url": "Ingresa la URL del reporte"
+    },
+
+    "validation": {
+      "titleRequired": "El título es obligatorio",
+      "typeRequired": "El tipo es obligatorio",
+      "summaryRequired": "El resumen es obligatorio",
+      "contentRequired": "El contenido es obligatorio",
+      "urlRequired": "La URL es obligatoria",
+      "statusRequired": "El estado es obligatorio"
+    },
+
+    "status": {
+      "pending": "Pendiente",
+      "generated": "Generado",
+      "completed": "Completado",
+      "inProgress": "En progreso",
+      "canceled": "Cancelado"
+    },
+
+    "types": {
+      "inspection": "Inspección",
+      "maintenance": "Mantenimiento",
+      "audit": "Auditoría",
+      "incident": "Incidente"
+    },
+
+    "buttons": {
+      "newReport": "Nuevo reporte",
+      "saveReport": "Guardar reporte",
+      "updateReport": "Actualizar reporte",
+      "backToReports": "Volver a reportes"
+    }
+  },
+
+  "service-request": {
+    "requests": "Mis solicitudes de servicio",
+    "button": "Nueva solicitud de servicio",
+    "newService": "Nueva solicitud de servicio",
+    "site": "Sitio",
+    "equipment": "Equipo",
+    "requestType": "Tipo de solicitud",
+    "priority": "Prioridad",
+    "description": "Descripción",
+    "date": "Fecha",
+    "provider": "Proveedor",
+    "technician": "Técnico",
+    "comment": "Comentar",
+    "type": "Tipo",
+    "status": "Estado",
+    "actions": "Acciones",
+    "requestDetails": "Detalles de la solicitud",
+    "createdAt": "Creado el",
+    "completedAt": "Completado el",
+    "request": "Solicitud de servicio",
+    "equipmentDetails": "Ver detalles del equipo"
+  },
+
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "powered-by": "Desarrollado por"
+  },
+
+  "provider": {
+    "dashboard": {
+      "title": "Panel",
+      "new-requests": "Nuevas solicitudes",
+      "active-services": "Servicios activos",
+      "my-technicians": "Mis técnicos",
+      "all-services": "Todos los servicios",
+      "all-services-description": "Ir a la lista completa de servicios.",
+      "view-all-services": "Ver todos los servicios",
+      "pending-requests": "Solicitudes pendientes",
+      "refresh-list": "Actualizar lista",
+      "id": "ID",
+      "description": "Descripción",
+      "site": "Sitio",
+      "priority": "Prioridad",
+      "actions": "Acciones",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "no-pending-requests": "No hay solicitudes pendientes."
+    },
+
+    "services": {
+      "title": "Solicitudes de servicio de técnicos",
+      "hub": {
+        "title": "Centro de gestión de servicios",
+        "pending-requests": "Solicitudes pendientes",
+        "pending-requests-description": "Esperando aceptación",
+        "in-progress": "En progreso",
+        "in-progress-description": "Aceptado o asignado",
+        "completed": "Completado",
+        "completed-description": "Servicios finalizados",
+        "rejected-canceled": "Rechazados / Cancelados",
+        "rejected-canceled-description": "No continuarán"
+      },
+      "list": {
+        "status": "Estado:",
+        "client": "Cliente:",
+        "search-by-client": "Buscar por nombre del cliente",
+        "order-number": "Orden #",
+        "site": "Sitio",
+        "actions": "Acciones",
+        "view-details": "Ver detalles"
+      },
+      "requests": {
+        "equipment": "Equipo"
+      },
+      "completed": {
+        "title": "Servicios Completados",
+        "no-completed-services": "Servicios Incompletos",
+        "id": "Id",
+        "description": "Descripción",
+        "site": "Sitio",
+        "technician": "Técnico",
+        "completed-at": "Completado en"
+      },
+      "rejected-canceled": {
+        "title": "Servicios Cancelados",
+        "no-rejected-canceled-services": "No hay servicios cancelados",
+        "id": "Id",
+        "description": "Descripción",
+        "site": "Sitio",
+        "status": "Estado",
+        "date": "Fecha"
+      },
+      "status": {
+        "rejected": "Rechazado",
+        "canceled": "Cancelado",
+        "completed": "Completado",
+        "pending": "Pendiente",
+        "accepted": "Aceptado",
+        "inProgress": "En Progreso"
+      },
+      "in-progress": {
+        "title": "Servicios En Progreso",
+        "id": "Id",
+        "description": "Descripción",
+        "status": "Estado",
+        "technician": "Técnico",
+        "actions": "Acciones",
+        "empty": "No hay solicitudes de servicio en progreso",
+        "not-assigned": "No Asignado",
+        "complete": "Marcar como completado",
+        "select-technician": "Seleccionar Técnico",
+        "assign": "Asignar"
+      }
+    },
+
+    "technicians": {
+      "title": "Gestión de técnicos",
+      "register-new": "Registrar nuevo técnico",
+      "name": "Nombre",
+      "specialty": "Especialidad",
+      "phone": "Teléfono",
+      "register": "Registrar",
+      "my-technicians": "Mis técnicos",
+      "average-rating": "Calificación promedio",
+      "actions": "Acciones",
+      "no-technicians": "No hay técnicos. Registra uno para comenzar.",
+      "edit-technician": "Editar técnico",
+      "confirm-delete": "¿Estás seguro de que deseas eliminar a {name}?",
+      "confirm-delete-header": "Confirmar eliminación"
+    }
+  },
+
+  "validation": {
+    "required": "{field} es obligatorio",
+    "email": "Ingresa un correo válido",
+    "min": "Mínimo {min}",
+    "max": "Máximo {max}"
+  },
+
+  "dates": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "period": "{start} – {end}"
+  },
+
+  "notifications": {
+    "title": "Notificaciones",
+    "empty": "¡Estás al día!",
+    "markAllRead": "Marcar todo como leído"
+  },
+
+  "table": {
+    "rows": "{count, plural, one {# fila} other {# filas}}"
+  },
+
+  "errors": {
+    "occurred": "Ocurrió un error"
+  },
+
+  "map": {
+    "selected-location": "Ubicación seleccionada",
+    "address": "Dirección",
+    "coordinates": "Coordenadas"
+  }
+}

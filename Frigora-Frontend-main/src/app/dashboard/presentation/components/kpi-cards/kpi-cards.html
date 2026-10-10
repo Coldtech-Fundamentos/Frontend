@@ -1,0 +1,43 @@
+<div class="kpi-grid">
+
+  <mat-card class="kpi-card kpi-blue">
+    <mat-card-header>
+      <div class="kpi-icon" aria-hidden="true"><mat-icon>developer_board</mat-icon></div>
+      <mat-card-title class="kpi-label">{{ 'dashboard.kpis.equipments' | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="kpi-value">{{ snapshot()?.kpis?.totalEquipments ?? '-' }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="kpi-card kpi-orange">
+    <mat-card-header>
+      <div class="kpi-icon" aria-hidden="true"><mat-icon>notifications_active</mat-icon></div>
+      <mat-card-title class="kpi-label">{{ 'dashboard.kpis.alerts' | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="kpi-value">{{ snapshot()?.kpis?.openAlerts ?? '-' }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="kpi-card kpi-green">
+    <mat-card-header>
+      <div class="kpi-icon" aria-hidden="true"><mat-icon>work</mat-icon></div>
+      <mat-card-title class="kpi-label">{{ 'dashboard.kpis.orders' | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="kpi-value">{{ snapshot()?.kpis?.activeRequests ?? '-' }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="kpi-card kpi-purple">
+    <mat-card-header>
+      <div class="kpi-icon" aria-hidden="true"><mat-icon>thermostat</mat-icon></div>
+      <mat-card-title class="kpi-label">{{ 'dashboard.kpis.avgTemp' | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="kpi-value">{{ formattedAvgTemperature() }}</div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

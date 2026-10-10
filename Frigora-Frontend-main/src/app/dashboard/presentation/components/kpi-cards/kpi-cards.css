@@ -1,0 +1,77 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi-card {
+  border-radius: 16px !important;
+  padding: 0.5rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+  transition: box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
+}
+
+.kpi-card mat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0;
+}
+
+.kpi-card mat-card-content {
+  padding: 0.5rem 1rem 1rem;
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-icon mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.kpi-label {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af !important;
+  margin: 0 !important;
+}
+
+.kpi-value {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-top: 0.5rem;
+}
+
+/* ── Color variants ── */
+.kpi-blue .kpi-icon   { background: #eff6ff; color: #2563eb; }
+.kpi-blue .kpi-value  { color: #2563eb; }
+
+.kpi-orange .kpi-icon  { background: #fff7ed; color: #ea580c; }
+.kpi-orange .kpi-value { color: #ea580c; }
+
+.kpi-green .kpi-icon  { background: #f0fdf4; color: #16a34a; }
+.kpi-green .kpi-value { color: #16a34a; }
+
+.kpi-purple .kpi-icon  { background: #f5f3ff; color: #7c3aed; }
+.kpi-purple .kpi-value { color: #7c3aed; }

@@ -1,0 +1,86 @@
+.page-container {
+  padding: 24px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.form-card {
+  max-width: 900px;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.form-card p {
+  margin: 6px 0 24px;
+  color: #666;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #1976d2;
+  color: white;
+}
+
+.primary-button:disabled {
+  background: #aaa;
+  cursor: default;
+}
+
+.secondary-button {
+  background: #eeeeee;
+  color: #222;
+}
