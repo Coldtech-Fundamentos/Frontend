@@ -30,6 +30,12 @@
         (ngSubmit)="submit()">
 
         <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'serviceRequest.equipment' | translate }}</mat-label>
+            <mat-select formControlName="equipmentId">
+              <mat-option *ngFor="let item of equipments" [value]="item.id">{{ item.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
 
           <mat-form-field appearance="outline">
 
@@ -97,7 +103,7 @@
 
           </mat-form-field>
 
-          <mat-form-field appearance="outline">
+          <mat-form-field *ngIf="isEditMode" appearance="outline">
 
             <mat-label>
               {{ 'reports.fields.status' | translate }}
@@ -105,19 +111,11 @@
 
             <mat-select formControlName="status">
 
-              <mat-option value="Pending">
-                {{ 'reports.status.pending' | translate }}
-              </mat-option>
-
-              <mat-option value="Generated">
-                {{ 'reports.status.generated' | translate }}
-              </mat-option>
-
               <mat-option value="Completed">
                 {{ 'reports.status.completed' | translate }}
               </mat-option>
 
-              <mat-option value="In Progress">
+              <mat-option value="InProgress">
                 {{ 'reports.status.inProgress' | translate }}
               </mat-option>
 

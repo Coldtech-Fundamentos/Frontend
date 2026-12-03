@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
     provideTranslateService({
       loader: provideTranslateHttpLoader({
-        prefix: './i18n/',
+        prefix: '/i18n/',
         suffix: '.json'
       }),
       fallbackLang: 'en'

@@ -66,7 +66,7 @@
         </div>
 
         <div class="mt-3">
-          <button mat-stroked-button (click)="openEquipmentDialog()">
+          <button mat-stroked-button *ngIf="isOwner()" (click)="openEquipmentDialog()">
             <mat-icon>memory</mat-icon>
             {{ 'serviceRequest.equipmentDetails' | translate }}
           </button>
@@ -135,9 +135,13 @@
       </mat-card-content>
     </mat-card>
 
+    <button *ngIf="canComplete" mat-flat-button (click)="completeService()">
+      {{ 'provider.services.in-progress.complete' | translate }}
+    </button>
+
     <!-- REGISTER -->
     <mat-card class="detail-card mb-4"
-              *ngIf="authStore.currentUserRole === 'Provider'">
+              *ngIf="isProvider() && serviceRequest.status === 'inProgress'">
 
       <mat-card-header>
         <mat-card-title>{{ 'interventions.registerTitle' | translate }}</mat-card-title>
@@ -147,16 +151,7 @@
 
         <div class="form-grid">
 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>{{ 'interventions.technician' | translate }}</mat-label>
-
-            <mat-select [(ngModel)]="newIntervention.technicianId" required>
-              <mat-option *ngFor="let tech of technicians" [value]="tech.id">
-                {{ tech.name }}
-              </mat-option>
-            </mat-select>
-
-          </mat-form-field>
+          <p>{{ 'interventions.technician' | translate }}: {{ serviceRequest.technicianName || ('#' + serviceRequest.technicianId) }}</p>
 
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>{{ 'interventions.summary' | translate }}</mat-label>
@@ -176,48 +171,6 @@
             <input matInput type="datetime-local"
                    [(ngModel)]="newIntervention.endTime">
           </mat-form-field>
-
-        </div>
-
-        <div class="photo-section full-width">
-
-          <input
-            id="photoFileInput"
-            type="file"
-            accept="image/*"
-            style="display:none"
-            (change)="onFileSelected($event)"
-          />
-
-          <div class="photo-input-row">
-
-            <button mat-stroked-button type="button"
-                    (click)="triggerFileInput()"
-                    [disabled]="isUploadingPhoto">
-              <mat-icon>upload</mat-icon>
-              {{ isUploadingPhoto ? 'Uploading...' : 'Upload Photo' }}
-            </button>
-
-            <mat-form-field appearance="outline" class="photo-field">
-              <mat-label>Or paste URL</mat-label>
-              <input matInput [(ngModel)]="newPhotoUrl" (keyup.enter)="addPhotoUrl()">
-            </mat-form-field>
-
-            <button mat-icon-button type="button" (click)="addPhotoUrl()"
-                    [disabled]="!newPhotoUrl.trim()">
-              <mat-icon>add_link</mat-icon>
-            </button>
-
-          </div>
-
-          <div class="photo-preview" *ngIf="newIntervention.photoUrls.length">
-            <div class="photo-thumb" *ngFor="let url of newIntervention.photoUrls">
-              <img [src]="url" alt="photo" />
-              <button mat-icon-button (click)="removePhotoUrl(url)">
-                <mat-icon>close</mat-icon>
-              </button>
-            </div>
-          </div>
 
         </div>
 
@@ -285,7 +238,7 @@
         <div class="detail-item">
           <span class="detail-label">{{ 'equipment.installed' | translate }}</span>
           <span class="detail-value">
-            {{ formatDate(selectedEquipment.installedAt) }}
+            {{ selectedEquipment.installed ? formatDate(selectedEquipment.installed) : '—' }}
           </span>
         </div>
 

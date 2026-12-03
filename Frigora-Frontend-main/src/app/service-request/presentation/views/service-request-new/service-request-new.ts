@@ -12,7 +12,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ServiceRequestStore } from '../../../application/service-request-store';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IamApi } from '../../../../iam/infrastructure/iam-api';
 
 @Component({
   selector: 'app-service-request-new',
@@ -38,14 +37,11 @@ export class ServiceRequestNewComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
   private readonly store = inject(ServiceRequestStore);
-  private readonly iamApi = inject(IamApi);
 
   readonly equipments = this.store.equipments;
   readonly sites = this.store.sites;
   readonly isLoading = this.store.loading;
   readonly error = this.store.error;
-
-  providers: any[] = [];
 
   private readonly saveAttempted = signal(false);
 
@@ -63,7 +59,6 @@ export class ServiceRequestNewComponent implements OnInit {
   form = {
     siteId: null as number | string | null,
     equipmentId: null as number | string | null,
-    assignedTo: null as number | string | null,
     type: 'corrective',
     priority: 'medium',
     description: '',
@@ -89,27 +84,11 @@ export class ServiceRequestNewComponent implements OnInit {
 
   ngOnInit(): void {
     this.store.loadFormData().subscribe();
-    this.loadProviders();
-  }
-
-  private loadProviders(): void {
-    this.iamApi.getUsersByRole('Provider').subscribe({
-      next: (res: any) => {
-        const users = Array.isArray(res) ? res : res?.data ?? [];
-
-        this.providers = users.map((u: any) => ({
-          id: u.id,
-          username: u.username || u.name || `user${u.id}`
-        }));
-
-        console.log('PROVIDERS:', this.providers);
-      },
-      error: (e) => console.error('Error loading providers', e)
-    });
   }
 
   saveRequest(): void {
-    if (!this.form.description || !this.form.equipmentId || !this.form.siteId || !this.form.assignedTo) {
+    const description = this.form.description.trim();
+    if (!description || description.length > 255 || !this.form.equipmentId || !this.form.siteId) {
       this.snackBar.open('Please fill in all required fields', 'Close', { duration: 3000 });
       return;
     }
@@ -119,13 +98,10 @@ export class ServiceRequestNewComponent implements OnInit {
     this.store.createRequest({
       siteId: this.form.siteId,
       equipmentId: this.form.equipmentId,
-      assignedTo: this.form.assignedTo,
       origin: 'Manual',
       type: this.form.type,
       priority: this.form.priority,
-      description: this.form.description,
-      status: 'pending',
-      createdAt: new Date().toISOString(),
+      description,
     });
   }
 

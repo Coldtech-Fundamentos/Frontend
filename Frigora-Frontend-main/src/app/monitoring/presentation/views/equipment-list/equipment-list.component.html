@@ -33,7 +33,7 @@
       <p><strong>{{ 'monitoring.equipment.type' | translate }}:</strong> {{ equipment.type }}</p>
       <p><strong>{{ 'monitoring.equipment.serial' | translate }}:</strong> {{ equipment.serial }}</p>
       <p><strong>{{ 'monitoring.equipment.status' | translate }}:</strong> {{ equipment.status }}</p>
-      <p><strong>{{ 'monitoring.equipment.currentTemperature' | translate }}:</strong> {{ equipment.currentTemperature }} °C</p>
+      <p><strong>{{ 'monitoring.equipment.currentTemperature' | translate }}:</strong> {{ equipment.currentTemperature == null ? '—' : equipment.currentTemperature + ' °C' }}</p>
       <p><strong>{{ 'monitoring.equipment.setPoint' | translate }}:</strong> {{ equipment.setPoint }} °C</p>
 
       <div class="card-actions">

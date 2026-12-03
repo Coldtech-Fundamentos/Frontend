@@ -4,6 +4,12 @@ import { Observable } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
 import { environment } from '../../../environments/environment';
 
+export interface AvailableServiceRequest {
+  id: number;
+  type: 'corrective' | 'preventive';
+  priority: 'high' | 'medium' | 'low';
+}
+
 @Injectable({ providedIn: 'root' })
 export class ServiceRequestsApi extends BaseApi {
 
@@ -15,6 +21,10 @@ export class ServiceRequestsApi extends BaseApi {
   }
   sendNewRequestCommand(command: object): Observable<any> {
     return this.http.post(this.basePath, command);
+  }
+
+  getAvailableRequests(): Observable<AvailableServiceRequest[]> {
+    return this.http.get<AvailableServiceRequest[]>(`${this.basePath}/available`);
   }
 
   sendAcceptRequestCommand(requestId: string | number): Observable<any> {

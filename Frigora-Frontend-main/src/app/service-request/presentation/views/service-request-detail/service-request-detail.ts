@@ -16,12 +16,8 @@ import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {firstValueFrom} from 'rxjs';
 
 import {ServiceRequestsApi} from '../../../infrastructure/service-request-api';
-import {ServiceRequestStore} from '../../../application/service-request-store';
 import {MonitoringApiService} from '../../../../monitoring/infrastructure/monitoring-api.service';
-import {AssetsManagementApi} from '../../../../assets-management/infrastructure/assets-management-api';
 import {AuthStoreService} from '../../../../iam/application/iam.store';
-import {IamApi} from '../../../../iam/infrastructure/iam-api';
-import {TechniciansService} from '../../../../technician/infrastructure/technicians.service';
 import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
@@ -52,41 +48,28 @@ export class ServiceRequestDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(ServiceRequestsApi);
-  private readonly store = inject(ServiceRequestStore);
   private readonly monitoringApi = inject(MonitoringApiService);
-  private readonly assetsManagementApi = inject(AssetsManagementApi);
-  private readonly techniciansApi = inject(TechniciansService);
-  private readonly iamApi = inject(IamApi);
   private readonly cdr = inject(ChangeDetectorRef);
   protected readonly authStore = inject(AuthStoreService);
   private readonly snackBar = inject(MatSnackBar);
-
-  private readonly cloudName = 'sfseyc73';
-  private readonly uploadPreset = 'frigora_uploads';
 
   readonly isProvider = computed(() => this.authStore.currentUserRole === 'Provider');
   readonly isOwner = computed(() => this.authStore.currentUserRole === 'Owner');
   readonly requestId = computed(() => String(this.route.snapshot.paramMap.get('requestId')));
 
   isLoading = false;
-  isUploadingPhoto = false;
 
   serviceRequest: any = null;
   interventions: any[] = [];
-  technicians: any[] = [];
 
   displayEquipmentDialog = false;
   selectedEquipment: any = null;
 
   newIntervention = {
-    technicianId: null as any,
     summary: '',
     startTime: '',
-    endTime: '',
-    photoUrls: [] as string[]
+    endTime: ''
   };
-
-  newPhotoUrl = '';
 
   async ngOnInit(): Promise<void> {
     if (!this.isProvider() && !this.isOwner()) {
@@ -95,31 +78,7 @@ export class ServiceRequestDetailComponent implements OnInit {
       return;
     }
 
-    const id = this.requestId();
-    const fromStore = this.store.serviceRequests().find(sr => String(sr.id) === String(id));
-
-    if (fromStore) {
-      this.serviceRequest = fromStore;
-      await this.fetchInterventions();
-    } else {
-      await this.fetchRequestDetails();
-    }
-
-    await this.loadTechnicians();
-    this.cdr.markForCheck();
-  }
-
-  async loadTechnicians(): Promise<void> {
-    try {
-      if (!this.isProvider()) return;
-      const providerId = this.authStore.currentUserId;
-      if (providerId === null) return;
-      const res: any = await firstValueFrom(this.techniciansApi.getTechniciansByProvider(providerId));
-      this.technicians = res ?? [];
-      this.cdr.markForCheck();
-    } catch (error) {
-      console.error('Failed to load technicians', error);
-    }
+    await this.fetchRequestDetails();
   }
 
   async fetchRequestDetails(): Promise<void> {
@@ -130,20 +89,10 @@ export class ServiceRequestDetailComponent implements OnInit {
         this.api.getServiceRequestDetailsQuery(this.requestId())
       );
 
-      const ownerId = requestRes.requesterId;
-
-      const [equipmentsRes, sitesRes]: any[] = await Promise.all([
-        firstValueFrom(this.monitoringApi.getEquipmentsByOwner(ownerId)),
-        firstValueFrom(this.assetsManagementApi.getSitesByOwner(ownerId)),
-      ]);
-
-      const equipment = equipmentsRes?.find((e: any) => String(e.id) === String(requestRes.equipmentId));
-      const site = sitesRes?.find((s: any) => String(s.id) === String(requestRes.siteId));
-
       this.serviceRequest = {
         ...requestRes,
-        equipmentName: equipment?.name ?? 'N/A',
-        siteName: site?.name ?? 'N/A',
+        equipmentName: requestRes.equipmentName ?? '#' + requestRes.equipmentId,
+        siteName: requestRes.siteName ?? '#' + requestRes.siteId
       };
 
       await this.fetchInterventions();
@@ -166,8 +115,24 @@ export class ServiceRequestDetailComponent implements OnInit {
     }
   }
 
+  get canComplete(): boolean {
+    return this.isProvider() && this.serviceRequest?.status === 'inProgress' &&
+      this.interventions.some(item => item.technicianId === this.serviceRequest.technicianId &&
+        item.status?.toLowerCase() === 'completed');
+  }
+
+  async completeService(): Promise<void> {
+    if (!this.canComplete) return;
+    try {
+      await firstValueFrom(this.api.sendCompleteRequestCommand(this.requestId()));
+      await this.fetchRequestDetails();
+    } catch {
+      this.snackBar.open('Error completing service', 'Close');
+    }
+  }
+
   async openEquipmentDialog(): Promise<void> {
-    if (!this.serviceRequest?.equipmentId) return;
+    if (!this.isOwner() || !this.serviceRequest?.equipmentId) return;
     try {
       this.selectedEquipment = await firstValueFrom(this.monitoringApi.getEquipmentById(this.serviceRequest.equipmentId));
       this.displayEquipmentDialog = true;
@@ -175,60 +140,6 @@ export class ServiceRequestDetailComponent implements OnInit {
     } catch (error) {
       console.error(error);
     }
-  }
-
-  triggerFileInput(): void {
-    const input = document.getElementById('photoFileInput') as HTMLInputElement;
-    input?.click();
-  }
-
-  async onFileSelected(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-
-    this.isUploadingPhoto = true;
-    this.cdr.markForCheck();
-
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', this.uploadPreset);
-
-      const response = await fetch(
-        `https://api.cloudinary.com/v1_1/${this.cloudName}/image/upload`,
-        { method: 'POST', body: formData }
-      );
-
-      const data = await response.json();
-
-      if (data.secure_url) {
-        this.newIntervention.photoUrls.push(data.secure_url);
-        this.snackBar.open('Photo uploaded', 'Close', {duration: 2000});
-      } else {
-        this.snackBar.open('Upload failed', 'Close', {duration: 3000});
-      }
-    } catch (error) {
-      console.error('Upload error', error);
-      this.snackBar.open('Upload error', 'Close', {duration: 3000});
-    } finally {
-      this.isUploadingPhoto = false;
-      input.value = '';
-      this.cdr.markForCheck();
-    }
-  }
-
-  addPhotoUrl(): void {
-    const url = this.newPhotoUrl.trim();
-    if (!url) return;
-    if (!this.newIntervention.photoUrls.includes(url)) {
-      this.newIntervention.photoUrls.push(url);
-    }
-    this.newPhotoUrl = '';
-  }
-
-  removePhotoUrl(url: string): void {
-    this.newIntervention.photoUrls = this.newIntervention.photoUrls.filter(x => x !== url);
   }
 
   async registerIntervention(): Promise<void> {
@@ -240,25 +151,22 @@ export class ServiceRequestDetailComponent implements OnInit {
     }
 
     const payload = {
-      serviceRequestId: this.requestId(),
-      technicianId: this.newIntervention.technicianId,
+      serviceRequestId: Number(this.requestId()),
+      technicianId: this.serviceRequest.technicianId,
       summary: this.newIntervention.summary,
       startTime: this.newIntervention.startTime
-        ? new Date(this.newIntervention.startTime).toISOString()
-        : new Date().toISOString(),
+        ? this.newIntervention.startTime
+        : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19),
       endTime: this.newIntervention.endTime
-        ? new Date(this.newIntervention.endTime).toISOString()
+        ? this.newIntervention.endTime
         : null,
-      status: this.newIntervention.endTime ? 'completed' : 'pending',
-      photoUrls: this.newIntervention.photoUrls,
     };
 
     try {
       await firstValueFrom(this.api.sendRecordInterventionCommand(payload));
 
-      this.newIntervention = {technicianId: null, summary: '', startTime: '', endTime: '', photoUrls: []};
+      this.newIntervention = {summary: '', startTime: '', endTime: ''};
       await this.fetchRequestDetails();
-      await this.fetchInterventions();
       this.snackBar.open('Intervention registered', 'Close', {duration: 3000});
     } catch (error) {
       console.error(error);

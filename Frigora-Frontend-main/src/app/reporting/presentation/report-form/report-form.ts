@@ -1,3 +1,4 @@
+import { MonitoringApiService } from '../../../monitoring/infrastructure/monitoring-api.service';
 import { Component, OnInit } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -57,6 +58,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class ReportFormComponent implements OnInit {
 
   reportForm: FormGroup;
+  equipments: { id: number; name: string }[] = [];
 
   isEditMode: boolean = false;
 
@@ -64,6 +66,7 @@ export class ReportFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
+    private monitoring: MonitoringApiService,
     private reportingService: ReportingService,
     private router: Router,
     private route: ActivatedRoute,
@@ -72,6 +75,7 @@ export class ReportFormComponent implements OnInit {
 
     this.reportForm = this.fb.group({
 
+      equipmentId: [null, Validators.required],
       title: ['', Validators.required],
 
       type: ['', Validators.required],
@@ -82,13 +86,17 @@ export class ReportFormComponent implements OnInit {
 
       url: ['', Validators.required],
 
-      status: ['Pending', Validators.required]
+      status: ['InProgress', Validators.required]
 
     });
   }
 
   ngOnInit(): void {
 
+    this.monitoring.getEquipments().subscribe({
+      next: items => this.equipments = items,
+      error: () => this.snackBar.open('Unable to load equipment.', 'OK')
+    });
     const id = Number(
       this.route.snapshot.paramMap.get('id')
     );
@@ -96,6 +104,7 @@ export class ReportFormComponent implements OnInit {
     if (!id) return;
 
     this.isEditMode = true;
+    this.reportForm.controls['type'].disable();
 
     this.reportId = id;
 
@@ -112,6 +121,7 @@ export class ReportFormComponent implements OnInit {
 
           this.reportForm.patchValue({
 
+            equipmentId: report.equipmentId,
             title: report.title,
 
             type: report.type,
@@ -144,6 +154,7 @@ export class ReportFormComponent implements OnInit {
     }
 
     const reportData = this.reportForm.value;
+    if (!this.isEditMode) delete reportData.status;
 
     if (this.isEditMode && this.reportId) {
 

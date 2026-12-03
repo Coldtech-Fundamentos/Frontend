@@ -7,7 +7,6 @@ import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ServiceRequest } from '../../../domain/model/service-request.entity';
 import { ServiceRequestsApi } from '../../../infrastructure/service-request-api';
-import { AssetsManagementApi } from '../../../../assets-management/infrastructure/assets-management-api';
 import { AuthStoreService } from '../../../../iam/application/iam.store';
 import { TechniciansService } from '../../../../technician/infrastructure/technicians.service';
 import { ServiceRequestAssembler } from '../../../infrastructure/service-request-assembler';
@@ -34,7 +33,6 @@ export class ProviderCompletedServicesComponent implements OnInit {
 
   private serviceRequestApi = inject(ServiceRequestsApi);
   private techniciansApi = inject(TechniciansService);
-  private assetsManagementApi = inject(AssetsManagementApi);
   private authStore = inject(AuthStoreService);
   public translate = inject(TranslateService);
   private cdr = inject(ChangeDetectorRef);
@@ -75,30 +73,15 @@ export class ProviderCompletedServicesComponent implements OnInit {
           return;
         }
 
-        const ownerIds = [...new Set(allRequests.map((r: any) => r.requesterId))] as number[];
+        const context = { technicians };
+        const assembler = new ServiceRequestAssembler();
 
-        forkJoin(
-          ownerIds.map(id => this.assetsManagementApi.getSitesByOwner(id))
-        ).subscribe({
-          next: (siteResults: any[]) => {
-            const sites = siteResults.flat();
-            const context = { sites, technicians };
-            const assembler = new ServiceRequestAssembler();
+        this.completedRequests = allRequests
+          .map((r: any) => assembler.toEntityFromResource(r, context))
+          .filter((r: any) => (r.status ?? '').toLowerCase().trim() === 'completed');
 
-            this.completedRequests = allRequests
-              .map((r: any) => assembler.toEntityFromResource(r, context))
-              .filter((r: any) => (r.status ?? '').toLowerCase().trim() === 'completed');
-
-            this.loading = false;
-            this.cdr.markForCheck();
-          },
-          error: (e) => {
-            this.error = 'Failed to load sites.';
-            this.loading = false;
-            this.cdr.markForCheck();
-            console.error(e);
-          }
-        });
+        this.loading = false;
+        this.cdr.markForCheck();
       },
       error: (e) => {
         this.error = 'Failed to load completed services.';

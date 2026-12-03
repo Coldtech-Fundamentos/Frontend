@@ -1,4 +1,5 @@
 {
+  "profile": {"title":"Profile","name":"Name","user":"Username","settings":"Settings","saved":"Profile saved"},
   "common": {
     "appName": "Frigora",
     "actions": "Actions",
@@ -142,6 +143,12 @@
 
     "form": {
       "title": "Add equipment",
+      "selectType": "Select a type",
+      "statusOptions": {
+        "active": "Operational",
+        "maintenance": "Maintenance",
+        "off": "Out of service"
+      },
       "subtitle": "Register a new refrigeration equipment for monitoring.",
       "back": "Back to equipment",
       "equipmentId": "Equipment ID",
@@ -294,9 +301,11 @@
   },
 
   "service-request": {
+    "confirmDelete": "Remove this request from your list?",
     "requests": "My Service Requests",
     "button": "New Service Request",
     "newService": "New Service Request",
+    "openRequestNotice": "Available providers can see the request type and priority. Your details become visible only to the provider who accepts it.",
     "site": "Site",
     "equipment": "Equipment",
     "requestType": "Request Type",
@@ -342,6 +351,23 @@
     },
     "services": {
       "title": "Technician Service Requests",
+      "open": {
+        "title": "Available requests",
+        "notice": "Accept a request to see its details and help the customer.",
+        "claim": "Accept request",
+        "refresh": "Refresh requests",
+        "empty": "No requests available.",
+        "loadError": "Unable to load available requests.",
+        "claimError": "Unable to accept the request. Try again.",
+        "unavailable": "This request is no longer available.",
+        "assigned": "Your requests",
+        "assignedError": "Unable to load your requests.",
+        "corrective": "Corrective",
+        "preventive": "Preventive",
+        "high": "High priority",
+        "medium": "Medium priority",
+        "low": "Low priority"
+      },
       "hub": {
         "title": "Service Management Hub",
         "pending-requests": "Pending Requests",

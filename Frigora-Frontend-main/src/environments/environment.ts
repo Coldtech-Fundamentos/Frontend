@@ -1,8 +1,9 @@
+import { apiBaseUrl } from './api-base-url';
+
 export const environment = {
   production: true,
 
-  // Base URL
-  apiBaseUrl: 'https://frigora-platform-production.up.railway.app/api/v1',
+  apiBaseUrl,
 
   tenantsEndpointPath: '/tenants',
   dashboardConfigsEndpointPath: '/dashboard-configs',
