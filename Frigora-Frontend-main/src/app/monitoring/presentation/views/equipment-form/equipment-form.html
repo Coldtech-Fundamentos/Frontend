@@ -42,7 +42,7 @@
         <div class="form-group">
           <label>{{ 'monitoring.form.type' | translate }}</label>
           <select name="type" [(ngModel)]="equipment.type" required>
-            <option value="">Seleccionar tipo</option>
+            <option value="">{{ 'monitoring.form.selectType' | translate }}</option>
             <option value="Freezer">Freezer</option>
             <option value="Refrigerator">Refrigerator</option>
             <option value="Cold Room">Cold Room</option>
@@ -62,9 +62,9 @@
         <div class="form-group">
           <label>{{ 'monitoring.form.status' | translate }}</label>
           <select name="status" [(ngModel)]="equipment.status" required>
-            <option value="active">Operativo</option>
-            <option value="maintenance">Mantenimiento</option>
-            <option value="off">Fuera de servicio</option>
+            <option value="active">{{ 'monitoring.form.statusOptions.active' | translate }}</option>
+            <option value="maintenance">{{ 'monitoring.form.statusOptions.maintenance' | translate }}</option>
+            <option value="off">{{ 'monitoring.form.statusOptions.off' | translate }}</option>
           </select>
         </div>
 

@@ -198,6 +198,12 @@
 
     "form": {
       "title": "Agregar equipo",
+      "selectType": "Seleccionar tipo",
+      "statusOptions": {
+        "active": "Operativo",
+        "maintenance": "Mantenimiento",
+        "off": "Fuera de servicio"
+      },
       "subtitle": "Registrar un nuevo equipo de refrigeración para monitoreo.",
       "back": "Volver a equipos",
       "equipmentId": "ID del equipo",

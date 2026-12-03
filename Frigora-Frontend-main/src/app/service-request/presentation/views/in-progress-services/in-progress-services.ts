@@ -139,11 +139,4 @@ export class InProgressServicesComponent implements OnInit {
     }
   }
 
-  getStatusTranslation(status: string): string {
-    const map: any = {
-      accepted: 'Aceptado',
-      inProgress: 'En progreso'
-    };
-    return map[status] ?? status;
-  }
 }

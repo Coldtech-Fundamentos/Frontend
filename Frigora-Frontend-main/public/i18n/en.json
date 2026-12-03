@@ -143,6 +143,12 @@
 
     "form": {
       "title": "Add equipment",
+      "selectType": "Select a type",
+      "statusOptions": {
+        "active": "Operational",
+        "maintenance": "Maintenance",
+        "off": "Out of service"
+      },
       "subtitle": "Register a new refrigeration equipment for monitoring.",
       "back": "Back to equipment",
       "equipmentId": "Equipment ID",

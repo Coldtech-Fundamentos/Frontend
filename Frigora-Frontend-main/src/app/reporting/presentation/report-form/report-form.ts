@@ -95,7 +95,7 @@ export class ReportFormComponent implements OnInit {
 
     this.monitoring.getEquipments().subscribe({
       next: items => this.equipments = items,
-      error: () => this.snackBar.open('Error al cargar los equipos', 'OK')
+      error: () => this.snackBar.open('Unable to load equipment.', 'OK')
     });
     const id = Number(
       this.route.snapshot.paramMap.get('id')
