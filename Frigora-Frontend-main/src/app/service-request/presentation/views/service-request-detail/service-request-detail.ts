@@ -53,15 +53,11 @@ export class ServiceRequestDetailComponent implements OnInit {
   protected readonly authStore = inject(AuthStoreService);
   private readonly snackBar = inject(MatSnackBar);
 
-  private readonly cloudName = 'sfseyc73';
-  private readonly uploadPreset = 'frigora_uploads';
-
   readonly isProvider = computed(() => this.authStore.currentUserRole === 'Provider');
   readonly isOwner = computed(() => this.authStore.currentUserRole === 'Owner');
   readonly requestId = computed(() => String(this.route.snapshot.paramMap.get('requestId')));
 
   isLoading = false;
-  isUploadingPhoto = false;
 
   serviceRequest: any = null;
   interventions: any[] = [];
@@ -72,11 +68,8 @@ export class ServiceRequestDetailComponent implements OnInit {
   newIntervention = {
     summary: '',
     startTime: '',
-    endTime: '',
-    photoUrls: [] as string[]
+    endTime: ''
   };
-
-  newPhotoUrl = '';
 
   async ngOnInit(): Promise<void> {
     if (!this.isProvider() && !this.isOwner()) {
@@ -149,60 +142,6 @@ export class ServiceRequestDetailComponent implements OnInit {
     }
   }
 
-  triggerFileInput(): void {
-    const input = document.getElementById('photoFileInput') as HTMLInputElement;
-    input?.click();
-  }
-
-  async onFileSelected(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-
-    this.isUploadingPhoto = true;
-    this.cdr.markForCheck();
-
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', this.uploadPreset);
-
-      const response = await fetch(
-        `https://api.cloudinary.com/v1_1/${this.cloudName}/image/upload`,
-        { method: 'POST', body: formData }
-      );
-
-      const data = await response.json();
-
-      if (data.secure_url) {
-        this.newIntervention.photoUrls.push(data.secure_url);
-        this.snackBar.open('Photo uploaded', 'Close', {duration: 2000});
-      } else {
-        this.snackBar.open('Upload failed', 'Close', {duration: 3000});
-      }
-    } catch (error) {
-      console.error('Upload error', error);
-      this.snackBar.open('Upload error', 'Close', {duration: 3000});
-    } finally {
-      this.isUploadingPhoto = false;
-      input.value = '';
-      this.cdr.markForCheck();
-    }
-  }
-
-  addPhotoUrl(): void {
-    const url = this.newPhotoUrl.trim();
-    if (!url) return;
-    if (!this.newIntervention.photoUrls.includes(url)) {
-      this.newIntervention.photoUrls.push(url);
-    }
-    this.newPhotoUrl = '';
-  }
-
-  removePhotoUrl(url: string): void {
-    this.newIntervention.photoUrls = this.newIntervention.photoUrls.filter(x => x !== url);
-  }
-
   async registerIntervention(): Promise<void> {
     if (!this.isProvider()) return;
 
@@ -221,13 +160,12 @@ export class ServiceRequestDetailComponent implements OnInit {
       endTime: this.newIntervention.endTime
         ? this.newIntervention.endTime
         : null,
-      photoUrls: this.newIntervention.photoUrls,
     };
 
     try {
       await firstValueFrom(this.api.sendRecordInterventionCommand(payload));
 
-      this.newIntervention = {summary: '', startTime: '', endTime: '', photoUrls: []};
+      this.newIntervention = {summary: '', startTime: '', endTime: ''};
       await this.fetchRequestDetails();
       this.snackBar.open('Intervention registered', 'Close', {duration: 3000});
     } catch (error) {

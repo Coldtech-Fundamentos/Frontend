@@ -174,48 +174,6 @@
 
         </div>
 
-        <div class="photo-section full-width">
-
-          <input
-            id="photoFileInput"
-            type="file"
-            accept="image/*"
-            style="display:none"
-            (change)="onFileSelected($event)"
-          />
-
-          <div class="photo-input-row">
-
-            <button mat-stroked-button type="button"
-                    (click)="triggerFileInput()"
-                    [disabled]="isUploadingPhoto">
-              <mat-icon>upload</mat-icon>
-              {{ isUploadingPhoto ? 'Uploading...' : 'Upload Photo' }}
-            </button>
-
-            <mat-form-field appearance="outline" class="photo-field">
-              <mat-label>Or paste URL</mat-label>
-              <input matInput [(ngModel)]="newPhotoUrl" (keyup.enter)="addPhotoUrl()">
-            </mat-form-field>
-
-            <button mat-icon-button type="button" (click)="addPhotoUrl()"
-                    [disabled]="!newPhotoUrl.trim()">
-              <mat-icon>add_link</mat-icon>
-            </button>
-
-          </div>
-
-          <div class="photo-preview" *ngIf="newIntervention.photoUrls.length">
-            <div class="photo-thumb" *ngFor="let url of newIntervention.photoUrls">
-              <img [src]="url" alt="photo" />
-              <button mat-icon-button (click)="removePhotoUrl(url)">
-                <mat-icon>close</mat-icon>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
       </mat-card-content>
 
       <mat-card-actions align="end">

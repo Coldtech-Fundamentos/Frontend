@@ -65,7 +65,7 @@
           {{'service-request.provider' | translate }}
         </th>
         <td mat-cell *matCellDef="let row">
-          {{ providersMap[row.assignedTo] || '-' }}
+          {{ row.assignedTo ? '#' + row.assignedTo : '—' }}
         </td>
       </ng-container>
 

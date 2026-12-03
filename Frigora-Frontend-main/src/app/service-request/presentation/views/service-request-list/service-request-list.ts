@@ -28,7 +28,6 @@ import { ServiceRequestsApi } from '../../../infrastructure/service-request-api'
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { FeedbackApiService } from '../../../../feedback/infrastructure/feedback-api.service';
 import { MatInput } from '@angular/material/input';
-import {IamApi} from '../../../../iam/infrastructure/iam-api';
 
 @Component({
   selector: 'app-service-request-list',
@@ -57,7 +56,6 @@ export class ServiceRequestListComponent implements OnInit, AfterViewInit {
 
   private readonly router = inject(Router);
   private readonly store = inject(ServiceRequestStore);
-  private readonly iamApi = inject(IamApi);
   private readonly snackBar = inject(MatSnackBar);
   private readonly reviewsApi = inject(FeedbackApiService);
   private readonly api = inject(ServiceRequestsApi);
@@ -91,7 +89,6 @@ export class ServiceRequestListComponent implements OnInit, AfterViewInit {
   reviewDialogOpen = false;
   reviewReadOnly = false;
   selectedRequest: ServiceRequest | null = null;
-  providersMap: Record<number, string> = {};
   private translate = inject(TranslateService);
   techniciansMap: Record<string, string> = {};
 
@@ -109,13 +106,6 @@ export class ServiceRequestListComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-
-    this.iamApi.getAllUsers().subscribe(users => {
-      this.providersMap = users.reduce((acc: any, user: any) => {
-        acc[user.id] = user.username;
-        return acc;
-      }, {});
-    });
 
     this.store.loadAll().subscribe(() => {
 
@@ -145,8 +135,6 @@ export class ServiceRequestListComponent implements OnInit, AfterViewInit {
 
   applyFilters(): void {
     let list: ServiceRequest[] = this.store.serviceRequests() ?? [];
-    console.log('REQUESTS:', list);
-    console.log('TECHNICIANS MAP:', this.techniciansMap);
     list = [...list];
 
     if (this.selectedStatus) {

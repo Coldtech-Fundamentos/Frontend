@@ -116,7 +116,6 @@ export class SiteList implements OnInit {
 
     this.newSite.address = location.address;
 
-    console.log('Location selected:', location);
   }
 
   saveNewSite(): void {
