@@ -1,7 +1,9 @@
+import { apiBaseUrl } from './api-base-url';
+
 export const environment = {
   production: true,
 
-  apiBaseUrl: '/api/v1',
+  apiBaseUrl,
 
   tenantsEndpointPath: '/tenants',
   dashboardConfigsEndpointPath: '/dashboard-configs',

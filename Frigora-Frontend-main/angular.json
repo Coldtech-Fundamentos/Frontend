@@ -47,6 +47,14 @@
               ],
               "outputHashing": "all"
             },
+            "presentation": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/api-base-url.ts",
+                  "with": "src/environments/api-base-url.presentation.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
