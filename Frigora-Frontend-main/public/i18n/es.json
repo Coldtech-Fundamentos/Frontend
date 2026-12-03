@@ -361,6 +361,7 @@
     "requests": "Mis solicitudes de servicio",
     "button": "Nueva solicitud de servicio",
     "newService": "Nueva solicitud de servicio",
+    "openRequestNotice": "Los proveedores disponibles pueden ver el tipo y la prioridad. Solo el proveedor que acepte la solicitud podrá ver tus datos.",
     "site": "Sitio",
     "equipment": "Equipo",
     "requestType": "Tipo de solicitud",
@@ -408,6 +409,23 @@
 
     "services": {
       "title": "Solicitudes de servicio de técnicos",
+      "open": {
+        "title": "Solicitudes disponibles",
+        "notice": "Acepta una solicitud para ver sus detalles y ayudar al cliente.",
+        "claim": "Aceptar solicitud",
+        "refresh": "Actualizar solicitudes",
+        "empty": "No hay solicitudes disponibles.",
+        "loadError": "No se pudieron cargar las solicitudes disponibles.",
+        "claimError": "No se pudo aceptar la solicitud. Inténtalo de nuevo.",
+        "unavailable": "Esta solicitud ya no está disponible.",
+        "assigned": "Tus solicitudes",
+        "assignedError": "No se pudieron cargar tus solicitudes.",
+        "corrective": "Correctiva",
+        "preventive": "Preventiva",
+        "high": "Prioridad alta",
+        "medium": "Prioridad media",
+        "low": "Prioridad baja"
+      },
       "hub": {
         "title": "Centro de gestión de servicios",
         "pending-requests": "Solicitudes pendientes",

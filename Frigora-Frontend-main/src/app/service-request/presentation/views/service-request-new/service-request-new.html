@@ -9,17 +9,8 @@
   <mat-card class="form-card" *ngIf="!isLoading()">
     <mat-card-content>
 
+      <p>{{ 'service-request.openRequestNotice' | translate }}</p>
       <div class="form-grid">
-
-        <!-- Provider — igual que en Vue -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ 'service-request.provider' | translate }}</mat-label>
-          <mat-select [(ngModel)]="form.assignedTo" required>
-            <mat-option *ngFor="let p of providers" [value]="p.id">
-              {{ p.username }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>{{ 'service-request.site' | translate }}</mat-label>
@@ -59,7 +50,7 @@
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'service-request.description' | translate }}</mat-label>
-          <textarea matInput rows="5" [(ngModel)]="form.description" required></textarea>
+          <textarea matInput rows="5" [(ngModel)]="form.description" maxlength="255" required></textarea>
         </mat-form-field>
 
       </div>

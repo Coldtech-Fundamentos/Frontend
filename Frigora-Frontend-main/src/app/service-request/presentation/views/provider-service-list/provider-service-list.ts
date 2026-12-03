@@ -1,13 +1,13 @@
-import { Component, OnInit, inject, ViewChild } from '@angular/core';
+import { Component, OnInit, inject, ViewChild, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { forkJoin } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
-import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,8 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
-import { ServiceRequestsApi } from '../../../infrastructure/service-request-api';
-import { IamApi } from '../../../../iam/infrastructure/iam-api';
+import { AvailableServiceRequest, ServiceRequestsApi } from '../../../infrastructure/service-request-api';
 import { AuthStoreService } from '../../../../iam/application/iam.store';
 import { ServiceRequestAssembler } from '../../../infrastructure/service-request-assembler';
 import {MatTooltip} from '@angular/material/tooltip';
@@ -30,7 +29,6 @@ import {MatTooltip} from '@angular/material/tooltip';
     FormsModule,
     MatCardModule,
     MatTableModule,
-    MatInputModule,
     MatSelectModule,
     MatFormFieldModule,
     MatButtonModule,
@@ -44,17 +42,19 @@ import {MatTooltip} from '@angular/material/tooltip';
   styleUrl: './provider-service-list.css'
 })
 export class ProviderServiceListComponent implements OnInit {
-  loading = false;
+  readonly availableRequests = signal<AvailableServiceRequest[]>([]);
+  readonly loadingAvailable = signal(false);
+  readonly claiming = signal<number | null>(null);
+  readonly availableError = signal('');
+  readonly assignedError = signal(false);
   dataSource = new MatTableDataSource<any>([]);
-  displayedColumns: string[] = ['orderNumber', 'requesterName', 'siteName', 'equipmentName', 'status', 'actions'];
+  displayedColumns: string[] = ['orderNumber', 'siteName', 'equipmentName', 'status', 'actions'];
 
-  filters = { status: '', clientName: '' };
+  status = '';
   statusOptions = ['', 'pending', 'accepted', 'inProgress', 'completed', 'canceled', 'rejected'];
 
   private serviceRequestApi = inject(ServiceRequestsApi);
-  private iamApi = inject(IamApi);
   private authStore = inject(AuthStoreService);
-  public translate = inject(TranslateService);
   private router = inject(Router);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -62,55 +62,67 @@ export class ProviderServiceListComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchData();
+    if (this.authStore.currentUserId) {
+      this.loadAvailable();
+    }
+  }
+
+  loadAvailable(): void {
+    if (this.loadingAvailable()) return;
+    this.loadingAvailable.set(true);
+    this.availableError.set('');
+    this.serviceRequestApi.getAvailableRequests().pipe(
+      finalize(() => this.loadingAvailable.set(false))
+    ).subscribe({
+      next: requests => this.availableRequests.set(requests),
+      error: () => {
+        this.availableRequests.set([]);
+        this.availableError.set('provider.services.open.loadError');
+      }
+    });
+  }
+
+  claimRequest(id: number): void {
+    if (this.claiming() !== null || this.loadingAvailable()) return;
+    this.claiming.set(id);
+    this.availableError.set('');
+    this.serviceRequestApi.sendAcceptRequestCommand(id).pipe(
+      finalize(() => this.claiming.set(null))
+    ).subscribe({
+      next: () => this.navigateToDetail({ id }),
+      error: (error: HttpErrorResponse) => {
+        if (error.status === 404 || error.status === 409) {
+          this.availableRequests.update(requests => requests.filter(request => request.id !== id));
+          this.availableError.set('provider.services.open.unavailable');
+        } else {
+          this.availableError.set('provider.services.open.claimError');
+        }
+      }
+    });
   }
 
   fetchData(): void {
     const providerId = this.authStore.currentUserId;
     if (!providerId) return;
-    this.loading = true;
-
-    forkJoin({
-      requests: this.serviceRequestApi.getRequestsForProviderQuery(providerId as any),
-      users: this.iamApi.getAllUsers(),
-    }).subscribe({
-      next: (res: any) => {
-        const requests = res.requests ?? [];
-
-        if (!requests.length) {
-          this.dataSource.data = [];
-          this.loading = false;
-          return;
-        }
-
+    this.serviceRequestApi.getRequestsForProviderQuery(providerId).subscribe({
+      next: requests => {
         const assembler = new ServiceRequestAssembler();
-        const context = { users: res.users };
-        const data = assembler.toEntitiesFromResponse(
-          { serviceRequests: requests }, context
-        );
+        const data = assembler.toEntitiesFromResponse({ serviceRequests: requests });
 
         this.dataSource.data = data.map((req, index) => ({ ...req, orderNumber: index + 1 }));
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
-        this.loading = false;
       },
-      error: (err) => {
-        console.error(err);
-        this.loading = false;
-      }
+      error: () => this.assignedError.set(true)
     });
   }
 
   applyFilters(): void {
-    this.dataSource.filterPredicate = (data: any, filter: string) => {
-      const f = JSON.parse(filter);
-      const matchesStatus = !f.status || data.status === f.status;
-      const matchesName = !f.clientName || data.requesterName?.toLowerCase().includes(f.clientName.toLowerCase());
-      return matchesStatus && matchesName;
-    };
-    this.dataSource.filter = JSON.stringify(this.filters);
+    this.dataSource.filterPredicate = (data, status) => data.status === status;
+    this.dataSource.filter = this.status;
   }
 
-  navigateToDetail(request: any): void {
+  navigateToDetail(request: { id: number | string }): void {
     this.router.navigateByUrl(`/provider/services/${request.id}`);
   }
 
