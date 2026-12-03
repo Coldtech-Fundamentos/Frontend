@@ -17,12 +17,9 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { ServiceRequestsApi } from '../../../infrastructure/service-request-api';
 import { IamApi } from '../../../../iam/infrastructure/iam-api';
-import { AssetsManagementApi } from '../../../../assets-management/infrastructure/assets-management-api';
 import { AuthStoreService } from '../../../../iam/application/iam.store';
-import { MonitoringApiService } from '../../../../monitoring/infrastructure/monitoring-api.service';
 import { ServiceRequestAssembler } from '../../../infrastructure/service-request-assembler';
 import {MatTooltip} from '@angular/material/tooltip';
-import {map} from 'rxjs/operators';
 
 @Component({
   selector: 'app-provider-service-list',
@@ -56,8 +53,6 @@ export class ProviderServiceListComponent implements OnInit {
 
   private serviceRequestApi = inject(ServiceRequestsApi);
   private iamApi = inject(IamApi);
-  private assetsApi = inject(AssetsManagementApi);
-  private monitoringApi = inject(MonitoringApiService);
   private authStore = inject(AuthStoreService);
   public translate = inject(TranslateService);
   private router = inject(Router);
@@ -70,7 +65,8 @@ export class ProviderServiceListComponent implements OnInit {
   }
 
   fetchData(): void {
-    const providerId = this.authStore.currentUserId || '14qTsdO';
+    const providerId = this.authStore.currentUserId;
+    if (!providerId) return;
     this.loading = true;
 
     forkJoin({
@@ -86,39 +82,16 @@ export class ProviderServiceListComponent implements OnInit {
           return;
         }
 
-        // ── ownerIds únicos de los requests ──
-        const ownerIds = [...new Set(requests.map((r: any) => r.requesterId))] as number[];
+        const assembler = new ServiceRequestAssembler();
+        const context = { users: res.users };
+        const data = assembler.toEntitiesFromResponse(
+          { serviceRequests: requests }, context
+        );
 
-        forkJoin({
-          sites: forkJoin(ownerIds.map(id => this.assetsApi.getSitesByOwner(id))).pipe(
-            map((results: any[]) => results.flat())
-          ),
-          equipments: forkJoin(ownerIds.map(id => this.monitoringApi.getEquipmentsByOwner(id))).pipe(
-            map((results: any[]) => results.flat())
-          ),
-        }).subscribe({
-          next: (ownerData: any) => {
-            const assembler = new ServiceRequestAssembler();
-            const context = {
-              users: res.users,
-              sites: ownerData.sites,
-              equipments: ownerData.equipments
-            };
-
-            const data = assembler.toEntitiesFromResponse(
-              { serviceRequests: requests }, context
-            );
-
-            this.dataSource.data = data.map((req, index) => ({ ...req, orderNumber: index + 1 }));
-            this.dataSource.paginator = this.paginator;
-            this.dataSource.sort = this.sort;
-            this.loading = false;
-          },
-          error: (err) => {
-            console.error(err);
-            this.loading = false;
-          }
-        });
+        this.dataSource.data = data.map((req, index) => ({ ...req, orderNumber: index + 1 }));
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+        this.loading = false;
       },
       error: (err) => {
         console.error(err);
@@ -151,24 +124,5 @@ export class ProviderServiceListComponent implements OnInit {
       rejected: 'secondary'
     };
     return map[status] || 'secondary';
-  }
-
-  deleteRequest(request: any): void {
-
-    const confirmed = confirm(
-      'Are you sure you want to delete this service request?'
-    );
-
-    if (!confirmed) return;
-
-    this.serviceRequestApi.deleteServiceRequest(request.id)
-      .subscribe({
-        next: () => {
-          this.fetchData();
-        },
-        error: (err) => {
-          console.error(err);
-        }
-      });
   }
 }

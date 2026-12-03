@@ -1,4 +1,5 @@
 {
+  "profile": {"title":"Profile","name":"Name","user":"Username","settings":"Settings","saved":"Profile saved"},
   "common": {
     "appName": "Frigora",
     "actions": "Actions",
@@ -294,6 +295,7 @@
   },
 
   "service-request": {
+    "confirmDelete": "Remove this request from your list?",
     "requests": "My Service Requests",
     "button": "New Service Request",
     "newService": "New Service Request",

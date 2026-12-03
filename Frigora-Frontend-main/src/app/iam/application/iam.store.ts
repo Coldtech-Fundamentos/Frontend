@@ -90,6 +90,16 @@ export class AuthStoreService {
     }
   }
 
+  async updateProfile(name: string): Promise<void> {
+    const current = this.currentUser;
+    if (!current) throw new Error('Login required');
+    const profile = await firstValueFrom(this.iamApi.updateProfile(name));
+    if (this.currentUser !== current) return;
+    const updated = new User({ ...current, name: profile.name });
+    this.userSubject.next(updated);
+    localStorage.setItem('user', JSON.stringify(this.userAssembler.toResourceFromEntity(updated)));
+  }
+
   logout(): void {
     this.userSubject.next(null);
     this.tokenSubject.next(null);

@@ -20,13 +20,13 @@ export class EquipmentFormComponent {
     model: '',
     type: '',
     serial: '',
-    status: 'Operativo',
+    status: 'active',
     manufacturer: '',
     installed: '',
     lastSeen: '',
     setPoint: 0,
     online: true,
-    currentTemperature: 0,
+    currentTemperature: null as number | null,
     created: '',
     updated: ''
   };
@@ -37,18 +37,7 @@ export class EquipmentFormComponent {
   ) {}
 
   saveEquipment(): void {
-    const today = new Date().toISOString().split('T')[0];
-
-    const newEquipment = {
-      ...this.equipment,
-      setPoint: Number(this.equipment.setPoint),
-      currentTemperature: Number(this.equipment.currentTemperature),
-      created: today,
-      updated: today,
-      lastSeen: this.equipment.lastSeen || today
-    };
-
-    this.monitoringStore.createEquipment(newEquipment, () => {
+    this.monitoringStore.createEquipment(this.equipment, () => {
       this.router.navigate(['/equipments']);
     });
   }

@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthStoreService } from '../../../application/iam.store';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -32,29 +33,32 @@ export class AdminUsers implements OnInit {
   private translate = inject(TranslateService);
   private snackBar = inject(MatSnackBar);
 
-  showPassword = false;
-
+  readonly auth = inject(AuthStoreService);
+  saving = false;
   userForm = this.fb.nonNullable.group({
-    name: ['Juan Pablo'],
-    lastName: ['Contreras Garcia'],
-    user: ['juanupc'],
-    email: [{ value: 'juanupc@gmail.com', disabled: true }],
-    registrationDate: [{ value: '09-18-2025', disabled: true }],
-    lastConnection: [{ value: '11-11-2025', disabled: true }],
-    password: ['juan2025'],
-    plan: [{ value: 'Plan Pro', disabled: true }]
+    name: ['', [Validators.required, Validators.maxLength(100)]]
   });
 
   ngOnInit(): void {
+    this.cancelChanges();
   }
 
-  saveProfile(): void {
-    console.log('Saved profile', this.userForm.getRawValue());
-    this.snackBar.open(this.translate.instant('admin.alert.save'), 'OK', { duration: 3000 });
+  async saveProfile(): Promise<void> {
+    const name = this.userForm.controls.name.value.trim();
+    if (!name || this.userForm.invalid || this.saving) return;
+    this.saving = true;
+    try {
+      await this.auth.updateProfile(name);
+      this.cancelChanges();
+      this.snackBar.open(this.translate.instant('profile.saved'), 'OK', { duration: 3000 });
+    } catch {
+      this.snackBar.open(this.translate.instant('errors.occurred'), 'OK');
+    } finally {
+      this.saving = false;
+    }
   }
 
   cancelChanges(): void {
-    this.userForm.reset();
-    this.snackBar.open(this.translate.instant('admin.alert.cancel'), 'OK', { duration: 3000 });
+    this.userForm.reset({ name: this.auth.currentUser?.name ?? '' });
   }
 }

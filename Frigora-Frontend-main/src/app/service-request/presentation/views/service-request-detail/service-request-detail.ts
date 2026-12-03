@@ -16,12 +16,8 @@ import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {firstValueFrom} from 'rxjs';
 
 import {ServiceRequestsApi} from '../../../infrastructure/service-request-api';
-import {ServiceRequestStore} from '../../../application/service-request-store';
 import {MonitoringApiService} from '../../../../monitoring/infrastructure/monitoring-api.service';
-import {AssetsManagementApi} from '../../../../assets-management/infrastructure/assets-management-api';
 import {AuthStoreService} from '../../../../iam/application/iam.store';
-import {IamApi} from '../../../../iam/infrastructure/iam-api';
-import {TechniciansService} from '../../../../technician/infrastructure/technicians.service';
 import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
@@ -52,11 +48,7 @@ export class ServiceRequestDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(ServiceRequestsApi);
-  private readonly store = inject(ServiceRequestStore);
   private readonly monitoringApi = inject(MonitoringApiService);
-  private readonly assetsManagementApi = inject(AssetsManagementApi);
-  private readonly techniciansApi = inject(TechniciansService);
-  private readonly iamApi = inject(IamApi);
   private readonly cdr = inject(ChangeDetectorRef);
   protected readonly authStore = inject(AuthStoreService);
   private readonly snackBar = inject(MatSnackBar);
@@ -73,13 +65,11 @@ export class ServiceRequestDetailComponent implements OnInit {
 
   serviceRequest: any = null;
   interventions: any[] = [];
-  technicians: any[] = [];
 
   displayEquipmentDialog = false;
   selectedEquipment: any = null;
 
   newIntervention = {
-    technicianId: null as any,
     summary: '',
     startTime: '',
     endTime: '',
@@ -95,31 +85,7 @@ export class ServiceRequestDetailComponent implements OnInit {
       return;
     }
 
-    const id = this.requestId();
-    const fromStore = this.store.serviceRequests().find(sr => String(sr.id) === String(id));
-
-    if (fromStore) {
-      this.serviceRequest = fromStore;
-      await this.fetchInterventions();
-    } else {
-      await this.fetchRequestDetails();
-    }
-
-    await this.loadTechnicians();
-    this.cdr.markForCheck();
-  }
-
-  async loadTechnicians(): Promise<void> {
-    try {
-      if (!this.isProvider()) return;
-      const providerId = this.authStore.currentUserId;
-      if (providerId === null) return;
-      const res: any = await firstValueFrom(this.techniciansApi.getTechniciansByProvider(providerId));
-      this.technicians = res ?? [];
-      this.cdr.markForCheck();
-    } catch (error) {
-      console.error('Failed to load technicians', error);
-    }
+    await this.fetchRequestDetails();
   }
 
   async fetchRequestDetails(): Promise<void> {
@@ -130,20 +96,10 @@ export class ServiceRequestDetailComponent implements OnInit {
         this.api.getServiceRequestDetailsQuery(this.requestId())
       );
 
-      const ownerId = requestRes.requesterId;
-
-      const [equipmentsRes, sitesRes]: any[] = await Promise.all([
-        firstValueFrom(this.monitoringApi.getEquipmentsByOwner(ownerId)),
-        firstValueFrom(this.assetsManagementApi.getSitesByOwner(ownerId)),
-      ]);
-
-      const equipment = equipmentsRes?.find((e: any) => String(e.id) === String(requestRes.equipmentId));
-      const site = sitesRes?.find((s: any) => String(s.id) === String(requestRes.siteId));
-
       this.serviceRequest = {
         ...requestRes,
-        equipmentName: equipment?.name ?? 'N/A',
-        siteName: site?.name ?? 'N/A',
+        equipmentName: requestRes.equipmentName ?? '#' + requestRes.equipmentId,
+        siteName: requestRes.siteName ?? '#' + requestRes.siteId
       };
 
       await this.fetchInterventions();
@@ -163,6 +119,22 @@ export class ServiceRequestDetailComponent implements OnInit {
       this.cdr.markForCheck();
     } catch (error) {
       console.error(error);
+    }
+  }
+
+  get canComplete(): boolean {
+    return this.isProvider() && this.serviceRequest?.status === 'inProgress' &&
+      this.interventions.some(item => item.technicianId === this.serviceRequest.technicianId &&
+        item.status?.toLowerCase() === 'completed');
+  }
+
+  async completeService(): Promise<void> {
+    if (!this.canComplete) return;
+    try {
+      await firstValueFrom(this.api.sendCompleteRequestCommand(this.requestId()));
+      await this.fetchRequestDetails();
+    } catch {
+      this.snackBar.open('Error completing service', 'Close');
     }
   }
 
@@ -241,24 +213,22 @@ export class ServiceRequestDetailComponent implements OnInit {
 
     const payload = {
       serviceRequestId: this.requestId(),
-      technicianId: this.newIntervention.technicianId,
+      technicianId: this.serviceRequest.technicianId,
       summary: this.newIntervention.summary,
       startTime: this.newIntervention.startTime
-        ? new Date(this.newIntervention.startTime).toISOString()
-        : new Date().toISOString(),
+        ? this.newIntervention.startTime
+        : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19),
       endTime: this.newIntervention.endTime
-        ? new Date(this.newIntervention.endTime).toISOString()
+        ? this.newIntervention.endTime
         : null,
-      status: this.newIntervention.endTime ? 'completed' : 'pending',
       photoUrls: this.newIntervention.photoUrls,
     };
 
     try {
       await firstValueFrom(this.api.sendRecordInterventionCommand(payload));
 
-      this.newIntervention = {technicianId: null, summary: '', startTime: '', endTime: '', photoUrls: []};
+      this.newIntervention = {summary: '', startTime: '', endTime: '', photoUrls: []};
       await this.fetchRequestDetails();
-      await this.fetchInterventions();
       this.snackBar.open('Intervention registered', 'Close', {duration: 3000});
     } catch (error) {
       console.error(error);

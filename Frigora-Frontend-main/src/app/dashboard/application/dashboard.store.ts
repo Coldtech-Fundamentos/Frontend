@@ -56,7 +56,8 @@ export class DashboardStore {
               openAlerts: alerts.filter(
                 (a: any) => a.status?.toLowerCase() === 'active'
               ).length,
-              activeRequests: serviceRequests.length
+              activeRequests: serviceRequests.filter(r => ['pending', 'accepted', 'inProgress'].includes(r.status)).length,
+              totalSites: sites.length
             },
             trends: {
               temperature: {

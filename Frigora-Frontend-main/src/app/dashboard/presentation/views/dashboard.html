@@ -3,13 +3,13 @@
   <div class="flex align-items-center justify-content-between mb-4">
     <h1 class="text-3xl font-bold">{{ 'dashboard.title' | translate }}</h1>
 
-    @if (store.snapshot()) {
+    @if (store.snapshot()?.trends?.temperature?.avg?.length) {
       <mat-chip-set class="flex gap-2">
         <mat-chip class="bg-blue-100">
-          Min: {{ store.snapshot()?.avgTemperature | number:'1.1-1' }}°C
+          Min: {{ store.snapshot()?.minTemperature | number:'1.1-1' }}°C
         </mat-chip>
         <mat-chip class="bg-orange-100">
-          Max: {{ store.snapshot()?.avgTemperature | number:'1.1-1' }}°C
+          Max: {{ store.snapshot()?.maxTemperature | number:'1.1-1' }}°C
         </mat-chip>
       </mat-chip-set>
     }
@@ -53,7 +53,7 @@
     @if (store.temperatureChart()) {
       <div class="mb-4">
         <app-trend-chart
-          [chartData]="fakeTemperatureChart"
+          [chartData]="store.temperatureChart()"
           [isLoading]="false" />
       </div>
     }

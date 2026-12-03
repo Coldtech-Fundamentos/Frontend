@@ -62,10 +62,9 @@
         <div class="form-group">
           <label>{{ 'monitoring.form.status' | translate }}</label>
           <select name="status" [(ngModel)]="equipment.status" required>
-            <option value="Operativo">Operativo</option>
-            <option value="En observación">En observación</option>
-            <option value="Mantenimiento">Mantenimiento</option>
-            <option value="Fuera de servicio">Fuera de servicio</option>
+            <option value="active">Operativo</option>
+            <option value="maintenance">Mantenimiento</option>
+            <option value="off">Fuera de servicio</option>
           </select>
         </div>
 
@@ -102,8 +101,7 @@
           <input
             type="number"
             name="currentTemperature"
-            [(ngModel)]="equipment.currentTemperature"
-            required>
+            [(ngModel)]="equipment.currentTemperature" step="any">
         </div>
 
         <div class="form-group">

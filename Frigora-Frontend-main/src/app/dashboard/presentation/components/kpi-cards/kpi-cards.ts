@@ -30,6 +30,6 @@ export class KpiCards {
     if (!currentSnapshot) return '-';
 
     const avg = currentSnapshot.avgTemperature;
-    return avg ? `${avg.toFixed(1)} °C` : '-';
+    return currentSnapshot.trends.temperature.avg.length ? `${avg.toFixed(1)} °C` : '-';
   });
 }

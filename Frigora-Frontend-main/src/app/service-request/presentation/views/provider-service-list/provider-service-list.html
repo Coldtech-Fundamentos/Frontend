@@ -58,14 +58,6 @@
           <button mat-icon-button color="primary" matTooltip="View request" (click)="navigateToDetail(element)">
             <mat-icon>visibility</mat-icon>
           </button>
-          <button
-            *ngIf="['completed', 'canceled', 'rejected'].includes(element.status)"
-            mat-icon-button
-            color="warn"
-            matTooltip="Delete request"
-            (click)="deleteRequest(element)">
-            <mat-icon>delete</mat-icon>
-          </button>
         </td>
       </ng-container>
 

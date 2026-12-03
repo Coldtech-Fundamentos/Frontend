@@ -47,7 +47,7 @@
             {{ 'reports.fields.type' | translate }}
           </mat-label>
 
-          <mat-select [(ngModel)]="report.type">
+          <mat-select [ngModel]="report.type" disabled>
 
             <mat-option value="Inspection">
               {{ 'reports.types.inspection' | translate }}
@@ -77,19 +77,11 @@
 
           <mat-select [(ngModel)]="report.status">
 
-            <mat-option value="Pending">
-              {{ 'reports.status.pending' | translate }}
-            </mat-option>
-
-            <mat-option value="Generated">
-              {{ 'reports.status.generated' | translate }}
-            </mat-option>
-
             <mat-option value="Completed">
               {{ 'reports.status.completed' | translate }}
             </mat-option>
 
-            <mat-option value="In Progress">
+            <mat-option value="InProgress">
               {{ 'reports.status.inProgress' | translate }}
             </mat-option>
 

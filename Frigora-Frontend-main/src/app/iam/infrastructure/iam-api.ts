@@ -33,9 +33,9 @@ export class IamApi extends BaseApi {
   getUsersByRole(role: string) {
     return this.http.get<any[]>(`${environment.apiBaseUrl}/users/role/${role}`);
   }
-  /*updateUser(id: string, user: User): Observable<User> {
-    return this.userEndpoint.update(id, user);
-  }*/
+  updateProfile(name: string) {
+    return this.http.put<{name: string}>(`${environment.apiBaseUrl}/users/me/profile`, { name });
+  }
 
   createUser(user: User): Observable<User> {
     return this.userEndpoint.create(user);

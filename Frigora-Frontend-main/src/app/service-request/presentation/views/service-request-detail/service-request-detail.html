@@ -66,7 +66,7 @@
         </div>
 
         <div class="mt-3">
-          <button mat-stroked-button (click)="openEquipmentDialog()">
+          <button mat-stroked-button *ngIf="isOwner()" (click)="openEquipmentDialog()">
             <mat-icon>memory</mat-icon>
             {{ 'serviceRequest.equipmentDetails' | translate }}
           </button>
@@ -135,9 +135,13 @@
       </mat-card-content>
     </mat-card>
 
+    <button *ngIf="canComplete" mat-flat-button (click)="completeService()">
+      {{ 'provider.services.in-progress.complete' | translate }}
+    </button>
+
     <!-- REGISTER -->
     <mat-card class="detail-card mb-4"
-              *ngIf="authStore.currentUserRole === 'Provider'">
+              *ngIf="isProvider() && serviceRequest.status === 'inProgress'">
 
       <mat-card-header>
         <mat-card-title>{{ 'interventions.registerTitle' | translate }}</mat-card-title>
@@ -147,16 +151,7 @@
 
         <div class="form-grid">
 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>{{ 'interventions.technician' | translate }}</mat-label>
-
-            <mat-select [(ngModel)]="newIntervention.technicianId" required>
-              <mat-option *ngFor="let tech of technicians" [value]="tech.id">
-                {{ tech.name }}
-              </mat-option>
-            </mat-select>
-
-          </mat-form-field>
+          <p>{{ 'interventions.technician' | translate }}: {{ serviceRequest.technicianName || ('#' + serviceRequest.technicianId) }}</p>
 
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>{{ 'interventions.summary' | translate }}</mat-label>
