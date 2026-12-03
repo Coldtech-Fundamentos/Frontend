@@ -56,12 +56,13 @@ export class DashboardStore {
               openAlerts: alerts.filter(
                 (a: any) => a.status?.toLowerCase() === 'active'
               ).length,
-              activeRequests: serviceRequests.length
+              activeRequests: serviceRequests.filter(r => ['pending', 'accepted', 'inProgress'].includes(r.status)).length,
+              totalSites: sites.length
             },
             trends: {
               temperature: {
-                labels: readings.map((r: any) => r.timestamp ?? r.createdAt),
-                avg: readings.map((r: any) => r.temperature ?? r.value)
+                labels: readings.map(reading => reading.timestamp),
+                avg: readings.map(reading => reading.temperature)
               }
             }
           });

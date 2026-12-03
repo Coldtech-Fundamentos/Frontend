@@ -62,7 +62,7 @@ export class TrendChart {
 
     return data
       .map((val, i) => {
-        const x = (i / (data.length - 1)) * width;
+        const x = data.length === 1 ? width / 2 : (i / (data.length - 1)) * width;
         const y =
           height -
           (((val - min) / range) * (height - padding * 2) + padding);

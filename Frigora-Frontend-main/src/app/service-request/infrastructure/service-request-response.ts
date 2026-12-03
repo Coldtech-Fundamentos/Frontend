@@ -26,6 +26,9 @@ export interface ServiceRequestResource extends BaseResource {
   id: number;
   requesterId: number;
   siteId: number;
+  siteName?: string;
+  equipmentName?: string;
+  technicianName?: string;
   equipmentId: number;
   assignedTo: number;
   origin: string;

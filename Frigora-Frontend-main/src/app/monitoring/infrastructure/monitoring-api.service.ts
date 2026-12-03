@@ -4,13 +4,19 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 
+export interface EquipmentReading {
+  equipmentId: number;
+  timestamp: string;
+  temperature: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class MonitoringApiService {
   private equipmentsEndpoint = `${environment.apiBaseUrl}${environment.equipmentsEndpointPath}`;
   private alertsEndpoint = `${environment.apiBaseUrl}${environment.alertsEndpointPath}`;
-  private readingsEndpoint = `${environment.apiBaseUrl}/equipment`;
+  private readingsEndpoint = `${this.equipmentsEndpoint}/readings`;
 
   constructor(private http: HttpClient) {}
 
@@ -30,12 +36,12 @@ export class MonitoringApiService {
     return this.http.delete<void>(`${this.equipmentsEndpoint}/${id}`);
   }
 
-  getReadings(): Observable<any[]> {
-    return this.http.get<any[]>(this.readingsEndpoint);
+  getReadings(): Observable<EquipmentReading[]> {
+    return this.http.get<EquipmentReading[]>(this.readingsEndpoint);
   }
 
-  getReadingsByEquipmentId(equipmentId: string): Observable<any[]> {
-    return this.http.get<any[]>(`${this.readingsEndpoint}?equipmentId=${equipmentId}`);
+  getReadingsByEquipmentId(equipmentId: string): Observable<EquipmentReading[]> {
+    return this.http.get<EquipmentReading[]>(this.readingsEndpoint, { params: { equipmentId } });
   }
 
   getAlerts(): Observable<any[]> {

@@ -65,7 +65,7 @@
           {{'service-request.provider' | translate }}
         </th>
         <td mat-cell *matCellDef="let row">
-          {{ providersMap[row.assignedTo] || '-' }}
+          {{ row.assignedTo ? '#' + row.assignedTo : '—' }}
         </td>
       </ng-container>
 
@@ -120,6 +120,12 @@
                   matTooltip="View review"
                   (click)="viewReview(row)">
             <mat-icon>rate_review</mat-icon>
+          </button>
+
+          <button *ngIf="['completed', 'canceled', 'rejected'].includes(row.status)"
+                  mat-icon-button color="warn" [matTooltip]="'common.delete' | translate"
+                  [attr.aria-label]="'common.delete' | translate" (click)="removeRequest(row)">
+            <mat-icon>delete</mat-icon>
           </button>
 
           <button *ngIf="!['canceled', 'completed', 'rejected'].includes(row.status)"

@@ -32,9 +32,10 @@ export class ReportingApiService {
     report: ReportEntity
   ): Observable<ReportEntity> {
 
+    const { equipmentId, title, status, summary, content, url } = report;
     return this.http.put<ReportEntity>(
       `${this.apiUrl}/${id}`,
-      report
+      { equipmentId, title, status, summary, content, url }
     );
   }
 

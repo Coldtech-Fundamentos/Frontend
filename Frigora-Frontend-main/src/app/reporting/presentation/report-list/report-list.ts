@@ -113,7 +113,7 @@ export class ReportsListComponent implements OnInit {
       case 'Completed':
         return 'status-completed';
 
-      case 'In Progress':
+      case 'InProgress':
         return 'status-progress';
 
       case 'Canceled':

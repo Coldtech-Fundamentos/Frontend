@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
+import { catchError, finalize, forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
 import { ServiceRequest } from '../domain/model/service-request.entity';
 import { ServiceRequestsApi } from '../infrastructure/service-request-api';
 import { MonitoringApiService } from '../../monitoring/infrastructure/monitoring-api.service';
@@ -36,8 +36,9 @@ export class ServiceRequestStore {
     const role = this.authStore.currentUserRole;
 
     if (!userId) {
+      this.serviceRequestsSignal.set([]);
       this.errorSignal.set('No user ID found');
-      throw new Error('No user ID found');
+      return of(void 0);
     }
 
     this.loadingSignal.set(true);
@@ -56,40 +57,17 @@ export class ServiceRequestStore {
           return of(void 0);
         }
 
-        const ownerIds = [...new Set(requests.map((r: any) => r.requesterId))] as number[];
-
-        return forkJoin({
-          equipments: forkJoin(
-            ownerIds.map(id => this.monitoringApi.getEquipmentsByOwner(id))
-          ).pipe(map((results: any[]) => results.flat())),
-          sites: forkJoin(
-            ownerIds.map(id => this.assetsManagementApi.getSitesByOwner(id))
-          ).pipe(map((results: any[]) => results.flat())),
-          reviews: this.reviewsApi.getAllReviews(),
-        }).pipe(
-          tap(({ equipments, sites, reviews }: any) => {
-            this.equipmentsSignal.set(
-              equipments.map((e: any) => ({ id: e.id, name: e.name }))
-            );
-            this.sitesSignal.set(
-              sites.map((s: any) => ({ id: s.id, name: s.name }))
-            );
-
+        return this.reviewsApi.getAllReviews().pipe(
+          tap((reviews: any) => {
             const enriched = requests.map((req: any) => {
-              const equipment = equipments.find(
-                (e: any) => String(e.id) === String(req.equipmentId)
-              );
-              const site = sites.find(
-                (s: any) => String(s.id) === String(req.siteId)
-              );
               const serviceReview = reviews.find(
                 (r: any) => String(r.serviceRequestId) === String(req.id)
               );
 
               return {
                 ...req,
-                equipmentName: equipment?.name ?? 'N/A',
-                siteName: site?.name ?? 'N/A',
+                equipmentName: req.equipmentName ?? '#' + req.equipmentId,
+                siteName: req.siteName ?? '#' + req.siteId,
                 hasReview: !!serviceReview,
                 reviewId: serviceReview?.id ?? null
               };
@@ -100,7 +78,12 @@ export class ServiceRequestStore {
           }),
           map(() => void 0)
         );
-      })
+      }),
+      catchError(err => {
+        this.errorSignal.set('Failed to load service requests');
+        return of(void 0);
+      }),
+      finalize(() => this.loadingSignal.set(false))
     );
   }
   loadFormData(): Observable<void> {
