@@ -36,8 +36,9 @@ export class ServiceRequestStore {
     const role = this.authStore.currentUserRole;
 
     if (!userId) {
+      this.serviceRequestsSignal.set([]);
       this.errorSignal.set('No user ID found');
-      throw new Error('No user ID found');
+      return of(void 0);
     }
 
     this.loadingSignal.set(true);

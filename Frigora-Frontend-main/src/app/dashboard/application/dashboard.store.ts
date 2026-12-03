@@ -61,8 +61,8 @@ export class DashboardStore {
             },
             trends: {
               temperature: {
-                labels: readings.map((r: any) => r.timestamp ?? r.createdAt),
-                avg: readings.map((r: any) => r.temperature ?? r.value)
+                labels: readings.map(reading => reading.timestamp),
+                avg: readings.map(reading => reading.temperature)
               }
             }
           });

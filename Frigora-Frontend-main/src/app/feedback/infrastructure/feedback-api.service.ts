@@ -19,9 +19,7 @@ export class FeedbackApiService {
   }
 
   getReviewsByServiceRequest(serviceRequestId: string | number) {
-    return this.http.get(this.baseUrl, {
-      params: { serviceRequestId: String(serviceRequestId) }
-    });
+    return this.http.get(`${this.baseUrl}/service-request/${serviceRequestId}`);
   }
 
   getAllReviews() {

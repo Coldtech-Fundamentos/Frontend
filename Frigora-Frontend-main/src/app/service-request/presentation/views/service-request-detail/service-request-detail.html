@@ -280,7 +280,7 @@
         <div class="detail-item">
           <span class="detail-label">{{ 'equipment.installed' | translate }}</span>
           <span class="detail-value">
-            {{ formatDate(selectedEquipment.installedAt) }}
+            {{ selectedEquipment.installed ? formatDate(selectedEquipment.installed) : '—' }}
           </span>
         </div>
 

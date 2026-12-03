@@ -139,7 +139,7 @@ export class ServiceRequestDetailComponent implements OnInit {
   }
 
   async openEquipmentDialog(): Promise<void> {
-    if (!this.serviceRequest?.equipmentId) return;
+    if (!this.isOwner() || !this.serviceRequest?.equipmentId) return;
     try {
       this.selectedEquipment = await firstValueFrom(this.monitoringApi.getEquipmentById(this.serviceRequest.equipmentId));
       this.displayEquipmentDialog = true;
@@ -212,7 +212,7 @@ export class ServiceRequestDetailComponent implements OnInit {
     }
 
     const payload = {
-      serviceRequestId: this.requestId(),
+      serviceRequestId: Number(this.requestId()),
       technicianId: this.serviceRequest.technicianId,
       summary: this.newIntervention.summary,
       startTime: this.newIntervention.startTime

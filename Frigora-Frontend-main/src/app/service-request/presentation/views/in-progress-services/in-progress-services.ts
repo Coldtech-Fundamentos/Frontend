@@ -2,13 +2,12 @@ import { RouterLink } from '@angular/router';
 import {
   Component,
   OnInit,
-  OnDestroy,
   inject,
   ChangeDetectorRef
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
-import { Subject, firstValueFrom } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
@@ -47,14 +46,12 @@ import { AuthStoreService } from '../../../../iam/application/iam.store';
   templateUrl: './in-progress-services.html',
   styleUrls: ['./in-progress-services.css']
 })
-export class InProgressServicesComponent implements OnInit, OnDestroy {
+export class InProgressServicesComponent implements OnInit {
 
   private serviceRequestApi = inject(ServiceRequestsApi);
   private techniciansApi = inject(TechniciansService);
   private authStore = inject(AuthStoreService);
   private cdr = inject(ChangeDetectorRef);
-
-  private destroy$ = new Subject<void>();
 
   loading = false;
   error: string | null = null;
@@ -72,29 +69,13 @@ export class InProgressServicesComponent implements OnInit, OnDestroy {
     'actions'
   ];
 
-  get currentProviderId(): string | null {
-    return this.authStore.currentUser?.id ?? null;
-  }
-
   ngOnInit(): void {
-    this.waitForAuthAndLoad();
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  private async waitForAuthAndLoad(): Promise<void> {
-    while (!this.currentProviderId) {
-      await new Promise(res => setTimeout(res, 50));
-    }
-
-    this.fetchData();
+    void this.fetchData();
   }
 
   async fetchData(): Promise<void> {
-    if (!this.currentProviderId) return;
+    const providerId = this.authStore.currentUserId;
+    if (!providerId) return;
 
     this.loading = true;
     this.cdr.markForCheck();
@@ -103,19 +84,19 @@ export class InProgressServicesComponent implements OnInit, OnDestroy {
       const [accepted, inProgress, techs]: any = await Promise.all([
         firstValueFrom(
           this.serviceRequestApi.getRequestsForProviderQuery(
-            this.currentProviderId,
+            providerId,
             'accepted'
           )
         ),
         firstValueFrom(
           this.serviceRequestApi.getRequestsForProviderQuery(
-            this.currentProviderId,
+            providerId,
             'inProgress'
           )
         ),
         firstValueFrom(
           this.techniciansApi.getTechniciansByProvider(
-            this.currentProviderId
+            providerId
           )
         )
       ]);
@@ -126,7 +107,7 @@ export class InProgressServicesComponent implements OnInit, OnDestroy {
 
       this.activeRequests = allRequests.map((r: any) => ({
         ...r,
-        technicianName:
+        technicianName: r.technicianName ??
           this.technicians.find(
             t => String(t.id) === String(r.technicianId)
           )?.name ?? null

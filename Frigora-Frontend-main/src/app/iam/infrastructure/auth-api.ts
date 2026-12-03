@@ -11,7 +11,7 @@ export class AuthApiEndpoint {
   private readonly usersPath = '/users';
 
   constructor(private http: HttpClient) {
-    this.baseUrl = environment.apiBaseUrl || 'http://localhost:8080/api/v1';
+    this.baseUrl = environment.apiBaseUrl;
   }
 
   signIn(username: string, password: string): Observable<any> {
