@@ -22,11 +22,12 @@ Before opening an integration PR, verify these workflows:
 1. Register and sign in as both `Owner` and `Provider`.
 2. As the `Owner`, create a site and equipment with an initial reading, then
    check the equipment details and the temperature chart.
-3. Create a request for the provider. Verify that the provider view shows it
-   with the names returned by the API and does not call `/by-owner` for another
-   user.
-4. Accept the request, assign a technician, record an intervention with an end
-   time, and complete the request. As the `Owner`, submit a review.
+3. Create a request and check **Service List** as two distinct providers.
+   Both should see the listing without customer, site, equipment, or
+   description data. Only the first provider to accept it can open the details.
+4. As the provider who accepted the request, assign a technician, record an
+   intervention with an end time, and complete the request. As the `Owner`,
+   submit a review.
 
 ## Code conventions
 
@@ -35,9 +36,10 @@ Before opening an integration PR, verify these workflows:
   and `presentation` for views.
 - Check the Gateway's OpenAPI contract before changing a client. Use IDs and
   names from the authorized resource without broadening access to populate a view.
-- Use relative paths under `/api/v1`. The interceptor only adds the session JWT
-  to authenticated API requests. Never commit passwords, credentials, JWTs, or
-  environment files containing secrets.
+- Use the configured `/api/v1` base URL. The interceptor only adds the session
+  JWT to authenticated API requests. The Vercel presentation build targets the
+  local Gateway; do not add secrets or application data to any browser build.
+  Use synthetic test data and keep environment files and local dumps out of Git.
 - Follow `.editorconfig` and `.prettierrc`. Write code identifiers, comments,
   tests, documentation, and commit messages in English. Update both
   `public/i18n/en.json` and `public/i18n/es.json` when changing translated UI text.
