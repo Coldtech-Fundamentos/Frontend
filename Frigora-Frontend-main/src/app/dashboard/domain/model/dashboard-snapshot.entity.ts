@@ -71,6 +71,14 @@ export class DashboardSnapshot {
   /**
    * Calcula la temperatura promedio basándose en el arreglo de tendencias
    */
+  get minTemperature(): number | null {
+    return this.trends.temperature.avg.reduce<number | null>((min, t) => min === null ? t : Math.min(min, t), null);
+  }
+
+  get maxTemperature(): number | null {
+    return this.trends.temperature.avg.reduce<number | null>((max, t) => max === null ? t : Math.max(max, t), null);
+  }
+
   get avgTemperature(): number {
     const temps = this.trends.temperature.avg;
     if (!temps || temps.length === 0) return 0;

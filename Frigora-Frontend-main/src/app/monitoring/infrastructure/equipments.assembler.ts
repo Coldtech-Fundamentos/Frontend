@@ -30,7 +30,7 @@ export class EquipmentsAssembler {
   private static getLatestReadingByEquipmentId(equipmentId: string, readings: any[]): any | null {
     const equipmentReadings = readings
       .filter(reading => reading.equipmentId === equipmentId)
-      .sort((a, b) => new Date(b.ts).getTime() - new Date(a.ts).getTime());
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
     return equipmentReadings.length > 0 ? equipmentReadings[0] : null;
   }

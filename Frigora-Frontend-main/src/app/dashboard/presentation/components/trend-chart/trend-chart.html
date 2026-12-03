@@ -13,6 +13,9 @@
         <div class="native-chart-container h-full">
           <svg viewBox="0 0 400 200" class="svg-chart" preserveAspectRatio="none">
             <line x1="0" y1="100" x2="400" y2="100" class="grid-line"></line>
+            @if (values().length === 1) {
+              <circle cx="200" cy="180" r="3" fill="currentColor" />
+            }
             <polyline [attr.points]="svgPoints()" class="trend-line"></polyline>
           </svg>
 

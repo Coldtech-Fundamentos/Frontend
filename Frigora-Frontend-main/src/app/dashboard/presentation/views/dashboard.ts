@@ -43,14 +43,6 @@ export class DashboardView implements OnInit {
     this.store.loadFullDashboard();
   }
 
-  fakeTemperatureChart = {
-    labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
-    datasets: [
-      {
-        data: [22, 24, 21, 26, 28, 27, 25]
-      }
-    ]
-  };
   clearErrors(): void {
     (this.store as any).errorSignal?.set(null);
   }

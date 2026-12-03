@@ -76,9 +76,10 @@ export class MonitoringStore {
       model: equipment.model,
       type: equipment.type,
       serial: equipment.serial,
-      status: 'active',
-      installed: equipment.installed ? new Date(equipment.installed).toISOString() : new Date().toISOString(),
-      lastSeen: equipment.lastSeen ? new Date(equipment.lastSeen).toISOString() : new Date().toISOString(),
+      status: equipment.status,
+      currentTemperature: equipment.currentTemperature,
+      installed: equipment.installed ? equipment.installed + 'T00:00:00' : null,
+      lastSeen: new Date().toISOString().slice(0, 19),
       setPoint: Number(equipment.setPoint),
       manufacturer: equipment.manufacturer,
       online: equipment.online ?? true

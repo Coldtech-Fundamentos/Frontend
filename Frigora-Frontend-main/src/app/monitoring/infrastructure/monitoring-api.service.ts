@@ -10,7 +10,7 @@ import { environment } from '../../../environments/environment';
 export class MonitoringApiService {
   private equipmentsEndpoint = `${environment.apiBaseUrl}${environment.equipmentsEndpointPath}`;
   private alertsEndpoint = `${environment.apiBaseUrl}${environment.alertsEndpointPath}`;
-  private readingsEndpoint = `${environment.apiBaseUrl}/equipment`;
+  private readingsEndpoint = `${environment.apiBaseUrl}/equipment/readings`;
 
   constructor(private http: HttpClient) {}
 

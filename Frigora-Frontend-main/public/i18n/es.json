@@ -1,4 +1,5 @@
 {
+  "profile": {"title":"Perfil","name":"Nombre","user":"Usuario","settings":"Configuración","saved":"Perfil guardado"},
   "common": {
     "appName": "Frigora",
     "actions": "Acciones",
@@ -350,6 +351,7 @@
   },
 
   "service-request": {
+    "confirmDelete": "¿Eliminar esta solicitud de tu lista?",
     "requests": "Mis solicitudes de servicio",
     "button": "Nueva solicitud de servicio",
     "newService": "Nueva solicitud de servicio",

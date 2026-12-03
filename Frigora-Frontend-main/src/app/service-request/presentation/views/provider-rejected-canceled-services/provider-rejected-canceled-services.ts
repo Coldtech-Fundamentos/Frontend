@@ -1,14 +1,12 @@
 import {Component, OnInit, inject, ChangeDetectorRef} from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { forkJoin } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatChipsModule } from '@angular/material/chips';
 import { ServiceRequest } from '../../../domain/model/service-request.entity';
 import { ServiceRequestsApi } from '../../../infrastructure/service-request-api';
-import { AssetsManagementApi } from '../../../../assets-management/infrastructure/assets-management-api';
 import { AuthStoreService } from '../../../../iam/application/iam.store';
 import { ServiceRequestAssembler } from '../../../infrastructure/service-request-assembler';
 import {map} from 'rxjs/operators';
@@ -35,7 +33,6 @@ export class ProviderRejectedCanceledServicesComponent implements OnInit {
   displayedColumns: string[] = ['id', 'description', 'siteName', 'status', 'date'];
 
   private serviceRequestApi = inject(ServiceRequestsApi);
-  private assetsManagementApi = inject(AssetsManagementApi);
   private authStore = inject(AuthStoreService);
   public translate = inject(TranslateService);
   private cdr = inject(ChangeDetectorRef);
@@ -67,34 +64,14 @@ export class ProviderRejectedCanceledServicesComponent implements OnInit {
           return;
         }
 
-        const ownerIds = [...new Set(allRequests.map((r: any) => r.requesterId))] as number[];
+        const assembler = new ServiceRequestAssembler();
 
-        forkJoin({
-          sites: forkJoin(ownerIds.map(id => this.assetsManagementApi.getSitesByOwner(id))).pipe(
-            map((results: any[]) => results.flat())
-          ),
+        this.rejectedCanceledRequests = allRequests
+          .filter((r: any) => r.status === 'rejected' || r.status === 'canceled')
+          .map((r: any) => assembler.toEntityFromResource(r));
 
-        }).subscribe({
-          next: (ownerData: any) => {
-            const context = {
-              sites: ownerData.sites,
-              equipments: ownerData.equipments
-            };
-            const assembler = new ServiceRequestAssembler();
-
-            this.rejectedCanceledRequests = allRequests
-              .filter((r: any) => r.status === 'rejected' || r.status === 'canceled')
-              .map((r: any) => assembler.toEntityFromResource(r, context));
-
-            this.loading = false;
-            this.cdr.markForCheck();
-          },
-          error: (e) => {
-            this.error = 'Failed to load owner data.';
-            this.loading = false;
-            this.cdr.markForCheck();
-          }
-        });
+        this.loading = false;
+        this.cdr.markForCheck();
       },
       error: (e) => {
         this.error = 'Failed to load rejected/canceled services.';

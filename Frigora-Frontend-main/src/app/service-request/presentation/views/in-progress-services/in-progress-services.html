@@ -63,9 +63,9 @@
               }
 
               @if (row.status === 'inProgress') {
-                <button mat-flat-button color="accent" (click)="completeService(row.id)">
+                <button mat-flat-button color="accent" [routerLink]="['/provider/services', row.id]">
                   <mat-icon>check_circle</mat-icon>
-                  {{ 'provider.services.in-progress.complete' | translate }}
+                  {{ 'common.viewDetails' | translate }}
                 </button>
               }
 

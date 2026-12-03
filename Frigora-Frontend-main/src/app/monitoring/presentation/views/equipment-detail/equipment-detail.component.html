@@ -56,7 +56,7 @@
       <div class="detail-grid">
         <div>
           <strong>{{ 'equipment.current_temperature' | translate }}</strong>
-          <p>{{ equipment.currentTemperature }} °C</p>
+          <p>{{ equipment.currentTemperature == null ? '—' : equipment.currentTemperature + ' °C' }}</p>
         </div>
 
         <div>

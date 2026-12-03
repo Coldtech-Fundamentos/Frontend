@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import {
   Component,
   OnInit,
@@ -29,6 +30,7 @@ import { AuthStoreService } from '../../../../iam/application/iam.store';
   selector: 'app-in-progress-services',
   standalone: true,
   imports: [
+    RouterLink,
     CommonModule,
     MatCardModule,
     MatTableModule,
@@ -153,17 +155,6 @@ export class InProgressServicesComponent implements OnInit, OnDestroy {
       await this.fetchData();
     } catch (err) {
       console.error('Error assigning technician', err);
-    }
-  }
-
-  async completeService(requestId: string | number): Promise<void> {
-    try {
-      await firstValueFrom(
-        this.serviceRequestApi.sendCompleteRequestCommand(requestId)
-      );
-      await this.fetchData();
-    } catch (err) {
-      console.error('Error completing service', err);
     }
   }
 

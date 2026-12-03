@@ -63,9 +63,9 @@ export class ServiceRequestAssembler {
       canceledAt: resource.canceledAt,
       technicianId: resource.technicianId,
       interventions: resource.interventions ?? [],
-      siteName: site?.name ?? 'N/A',
-      equipmentName: equipment?.name ?? 'N/A',
-      technicianName,
+      siteName: resource.siteName ?? site?.name ?? '#' + resource.siteId,
+      equipmentName: resource.equipmentName ?? equipment?.name ?? '#' + resource.equipmentId,
+      technicianName: resource.technicianName ?? technicianName,
       requesterName: requester?.username ?? 'N/A',
     });
   }
